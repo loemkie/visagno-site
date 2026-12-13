@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visagno — Local-First Open-Source Browser Tools</title>
+  <meta name="description" content="Named after Mount Visagno (Pizzo di Claro, 2,727 m) in the Swiss Alps. Independent studio building 100% local-first, zero-network, MIT open-source browser extensions and web tools." />
+  <link rel="canonical" href="https://visagno.com/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:site_name" content="Visagno" />
+  <meta property="og:title" content="Visagno — Local-First Open-Source Browser Tools" />
+  <meta property="og:description" content="Zero backend, zero tracking, MIT open-source browser tools engineered with alpine clarity and speed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visagno — Local-First Open-Source Browser Tools" />
+  <meta name="twitter:description" content="100% local-first, zero-network browser extensions including PageRecall." />
+  <meta name="twitter:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="./assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="active" href="./">
+          <span data-lang="zh">首页</span>
+          <span data-lang="en" style="display:none">Home</span>
+          <span data-lang="ro" style="display:none">Acasă</span>
+        </a>
+        <a href="./pagerecall/">PageRecall</a>
+        <a href="#origin">
+          <span data-lang="zh">命名由来</span>
+          <span data-lang="en" style="display:none">Origin</span>
+          <span data-lang="ro" style="display:none">Origine</span>
+        </a>
+        <a href="./pagerecall/privacy/">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en" style="display:none">Privacy</span>
+          <span data-lang="ro" style="display:none">Confidențialitate</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pill pill-emerald pill-mono">● 100% LOCAL-FIRST</span>
+              <span class="pill pill-muted pill-mono">ZERO NETWORK · MIT</span>
+            </div>
+            <h1>
+              <span data-lang="zh">把浏览器数据主权还给用户<br />构建澄澈、纯本地的开源工具</span>
+              <span data-lang="en" style="display:none">Local-First Browser Tools<br />Built with Alpine Clarity</span>
+              <span data-lang="ro" style="display:none">Instrumente locale de browser<br />Create cu claritate alpină</span>
+            </h1>
+            <p class="lead">
+              <span data-lang="zh">Visagno 是一家专注纯本地架构的独立开源工具工作室。不设账号墙、不上传浏览记录、不植入广告与追踪——每一款扩展都在你的设备本地闭环运行，源代码公开可审计。</span>
+              <span data-lang="en" style="display:none">Visagno is an independent open-source studio crafting zero-backend browser extensions and web utilities. No accounts, no cloud telemetry, no ads—every tool runs strictly on your device with auditable MIT code.</span>
+              <span data-lang="ro" style="display:none">Visagno este un studio independent open-source care construiește extensii de browser fără servere. Fără conturi, fără telemetrie și fără reclame — totul rulează strict local.</span>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./pagerecall/">
+                <span data-lang="zh">探索 PageRecall v1.1</span>
+                <span data-lang="en" style="display:none">Explore PageRecall v1.1</span>
+                <span data-lang="ro" style="display:none">Explorează PageRecall v1.1</span>
+              </a>
+              <a class="btn btn-secondary" href="#origin">
+                <span data-lang="zh">为什么叫 Visagno？</span>
+                <span data-lang="en" style="display:none">Why Visagno?</span>
+                <span data-lang="ro" style="display:none">De ce Visagno?</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">
+                <span data-lang="zh">GitHub 源码</span>
+                <span data-lang="en" style="display:none">Source Code</span>
+                <span data-lang="ro" style="display:none">Cod sursă</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-visual" style="margin:0;">
+            <img src="./assets/visagno-alpine.jpg" alt="Mount Visagno (Pizzo di Claro) inspired alpine ridge graphic" />
+            <figcaption class="hero-visual-caption">
+              <span>PIZZO DI CLARO · VISAGNO</span>
+              <span>2,727 m · SWISS ALPS</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="metrics-bar">
+          <div class="metric-cell">
+            <div class="metric-value">0 KB</div>
+            <div class="metric-label">
+              <span data-lang="zh">云端上传与追踪数据（CSP 物理零联网）</span>
+              <span data-lang="en" style="display:none">Cloud upload &amp; telemetry (CSP enforced)</span>
+              <span data-lang="ro" style="display:none">Date trimise în cloud (CSP strict)</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">0.3 ms</div>
+            <div class="metric-label">
+              <span data-lang="zh">本机 SQLite WASM + OPFS 全文检索响应</span>
+              <span data-lang="en" style="display:none">Local SQLite WASM + OPFS FTS5 latency</span>
+              <span data-lang="ro" style="display:none">Latență căutare locală SQLite FTS5</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">MIT</div>
+            <div class="metric-label">
+              <span data-lang="zh">全部核心扩展源代码开放可审计</span>
+              <span data-lang="en" style="display:none">Auditable open-source codebase</span>
+              <span data-lang="ro" style="display:none">Cod sursă deschis și auditabil</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">2,727 m</div>
+            <div class="metric-label">
+              <span data-lang="zh">灵感源自瑞士阿尔卑斯维萨尼奥山海拔</span>
+              <span data-lang="en" style="display:none">Elevation of Mount Visagno, Switzerland</span>
+              <span data-lang="ro" style="display:none">Altitudinea vârfului Visagno, Elveția</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Featured Product with Interactive Live Preview -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Flagship Release</span>
+            <h2>
+              <span data-lang="zh">主推产品 · PageRecall</span>
+              <span data-lang="en" style="display:none">Flagship Extension · PageRecall</span>
+              <span data-lang="ro" style="display:none">Extensia principală · PageRecall</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">记得看过那段话，却忘了网页标题？把浏览器变成自带全文秒搜、标签分组与 Obsidian 本地同步的私人知识库。</span>
+              <span data-lang="en" style="display:none">Remember what you read even when you forget the title or URL—powered by local SQLite WASM (OPFS FTS5) with zero servers.</span>
+              <span data-lang="ro" style="display:none">Regăsește instant orice pagină citită cu SQLite WASM local, grupuri de etichete și export direct în Obsidian.</span>
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="./pagerecall/">
+            <span data-lang="zh">查看完整功能与权限说明 →</span>
+            <span data-lang="en" style="display:none">Full Overview &amp; Permissions →</span>
+            <span data-lang="ro" style="display:none">Detalii și permisiuni →</span>
+          </a>
+        </div>
+
+        <div class="featured-shell">
+          <div>
+            <span class="pill pill-accent pill-mono">v1.1.0 · Chrome MV3 · MIT</span>
+            <h3>
+              <span data-lang="zh">PageRecall — 本地网页全文秒搜、标签分组与 Obsidian 笔记归档</span>
+              <span data-lang="en" style="display:none">PageRecall — Instant Full-Text History Search &amp; Tag Bookmarks</span>
+              <span data-lang="ro" style="display:none">PageRecall — Căutare full-text în istoric, etichete și Obsidian</span>
+            </h3>
+            <p>
+              <span data-lang="zh">正常浏览网页停留满 3 秒即自动提取纯净正文存入本机 SQLite FTS5 数据库。内置中/英/罗三语界面与地址栏 <code>pr</code> 快捷检索，并可通过 File System Access API 一键按标签子目录直写本地 Obsidian 仓库。</span>
+              <span data-lang="en" style="display:none">Automatically indexes cleaned article text into local OPFS SQLite FTS5 after 3 seconds of reading. Search via the dedicated workspace or Chrome Omnibox <code>pr</code> shortcut, organize with tag groups, and write Markdown directly into your local Obsidian vault.</span>
+              <span data-lang="ro" style="display:none">Indexează automat textul paginilor în SQLite FTS5 local după 3 secunde de citire. Caută din bara de adrese cu <code>pr</code>, organizează pe etichete și exportă direct în folderul local Obsidian.</span>
+            </p>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">毫秒级中/英/罗三语全文检索（0.3 ms），支持正文片段高亮</span>
+                <span data-lang="en" style="display:none">Sub-millisecond full-text search across English, Chinese &amp; Romanian</span>
+                <span data-lang="ro" style="display:none">Căutare full-text sub-milisecundă în română, engleză și chineză</span>
+              </li>
+              <li>
+                <span data-lang="zh">左侧标签分组 + 重点关注星标，加星/打标内容永不过期自动清理</span>
+                <span data-lang="en" style="display:none">Tag-grouped sidebar &amp; starred items protected from auto-pruning</span>
+                <span data-lang="ro" style="display:none">Bară laterală pe etichete și favorite protejate de curățarea automată</span>
+              </li>
+              <li>
+                <span data-lang="zh">零后端直写本地 Obsidian 目录 + 一键复制/下载标准 Markdown</span>
+                <span data-lang="en" style="display:none">Direct local Obsidian folder export + 1-click Copy/Download Markdown</span>
+                <span data-lang="ro" style="display:none">Export direct în Obsidian local + copiere/descărcare Markdown</span>
+              </li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <!-- #TODO: Chrome Web Store 过审后将 href 替换为商店真实链接 -->
+              <a class="btn btn-primary" href="./pagerecall/#install">
+                <span data-lang="zh">安装 Chrome 扩展</span>
+                <span data-lang="en" style="display:none">Add to Chrome</span>
+                <span data-lang="ro" style="display:none">Adaugă în Chrome</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-ghost" href="./pagerecall/privacy/">
+                <span data-lang="zh">隐私政策</span>
+                <span data-lang="en" style="display:none">Privacy Policy</span>
+                <span data-lang="ro" style="display:none">Confidențialitate</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Demo Workspace -->
+          <div class="demo-window" aria-label="Interactive PageRecall search preview">
+            <div class="demo-topbar">
+              <span class="demo-dots"><i></i><i></i><i></i></span>
+              <span id="demo-latency">PageRecall · 4 hits · 0.3 ms</span>
+              <span class="pill pill-emerald pill-mono" style="padding:2px 8px;font-size:10.5px;">OPFS LOCAL</span>
+            </div>
+            <div class="demo-body">
+              <input id="demo-search-input" class="demo-search" type="search" placeholder="试试输入：SQLite、微信、API..." aria-label="Demo search" />
+              <div class="demo-tags">
+                <button type="button" class="demo-tag active" data-tag="all">All</button>
+                <button type="button" class="demo-tag" data-tag="star">⭐ 重点关注</button>
+                <button type="button" class="demo-tag" data-tag="tech"># 技术分享</button>
+                <button type="button" class="demo-tag" data-tag="wechat"># 微信转发</button>
+                <button type="button" class="demo-tag" data-tag="demo"># 演示环境</button>
+              </div>
+              <div class="demo-results">
+                <div class="demo-row" data-tags="star,tech" data-search="sqlite wasm opfs full-text search architecture github 开源框架 技术分享 obsidian">
+                  <div class="demo-row-title">SQLite WASM OPFS Full-Text Search Architecture</div>
+                  <div class="demo-row-meta">github.com · ⭐ · #技术分享 · 存入 Obsidian</div>
+                </div>
+                <div class="demo-row" data-tags="wechat" data-search="服务号 开发接口管理 升级说明 developers.weixin.qq.com 微信转发 markdown">
+                  <div class="demo-row-title">服务号「开发接口管理」接口能力升级说明</div>
+                  <div class="demo-row-meta">developers.weixin.qq.com · #微信转发 · 复制 MD</div>
+                </div>
+                <div class="demo-row" data-tags="star,demo" data-search="staging environment api gateway docs internal demo 演示环境 重点关注">
+                  <div class="demo-row-title">Staging Environment API Gateway &amp; Auth Docs</div>
+                  <div class="demo-row-meta">internal.demo.local · ⭐ · #演示环境</div>
+                </div>
+                <div class="demo-row" data-tags="tech" data-search="chrome manifest v3 offscreen document worker csp connect-src none 隐私 技术分享">
+                  <div class="demo-row-title">Chrome MV3 Offscreen Worker &amp; Zero-Network CSP Guide</div>
+                  <div class="demo-row-meta">developer.chrome.com · #技术分享 · .md 下载</div>
+                </div>
+                <div id="demo-empty" class="demo-empty" style="display:none;">
+                  <span data-lang="zh">暂无匹配示例，清空搜索词或切换标签试试</span>
+                  <span data-lang="en" style="display:none">No matching demo entries—try another keyword or tag</span>
+                  <span data-lang="ro" style="display:none">Niciun rezultat demo — încearcă alt cuvânt sau etichetă</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Product Matrix & Roadmap -->
+    <section class="section" id="matrix">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / Product Matrix</span>
+            <h2>
+              <span data-lang="zh">工具矩阵与研发路线图</span>
+              <span data-lang="en" style="display:none">Tools &amp; Upcoming Roadmap</span>
+              <span data-lang="ro" style="display:none">Matrice de produse și plan</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">专注高价值、零服务器维护成本的纯本地浏览器扩展与轻量 Web 工具，持续按赛道稳步交付。</span>
+              <span data-lang="en" style="display:none">Focused, zero-server open-source browser extensions and web utilities built for daily durability.</span>
+              <span data-lang="ro" style="display:none">Extensii open-source și aplicații web fără server, construite pentru fiabilitate zilnică.</span>
+            </p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-tab active" data-filter="all">
+              <span data-lang="zh">全部 (4)</span>
+              <span data-lang="en" style="display:none">All (4)</span>
+              <span data-lang="ro" style="display:none">Toate (4)</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="shipped">
+              <span data-lang="zh">已就绪 (1)</span>
+              <span data-lang="en" style="display:none">Shipped (1)</span>
+              <span data-lang="ro" style="display:none">Disponibile (1)</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="roadmap">
+              <span data-lang="zh">规划中 (3)</span>
+              <span data-lang="en" style="display:none">Roadmap (3)</span>
+              <span data-lang="ro" style="display:none">În plan (3)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" data-status="shipped">
+            <div class="card-top">
+              <span class="pill pill-emerald pill-mono">SHIPPED · v1.1.0</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3>PageRecall</h3>
+            <p>
+              <span data-lang="zh">本机 SQLite WASM 全文浏览历史搜索引擎、标签分组超级收藏夹与 Obsidian 本地目录直写工具。严格零联网、支持中/英/罗三语。</span>
+              <span data-lang="en" style="display:none">Local SQLite WASM full-text browser history search engine, tag-grouped super bookmarks, and direct Obsidian Markdown export. Zero network, trilingual UI.</span>
+              <span data-lang="ro" style="display:none">Motor local de căutare full-text în istoricul browserului, etichete personalizate și export direct în Obsidian. Zero rețea, interfață trilingvă.</span>
+            </p>
+            <div class="card-footer">
+              <span>Chrome MV3 · MIT</span>
+              <a class="card-link" href="./pagerecall/">
+                <span data-lang="zh">产品详情 →</span>
+                <span data-lang="en" style="display:none">Explore →</span>
+                <span data-lang="ro" style="display:none">Detalii →</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card" data-status="roadmap">
+            <div class="card-top">
+              <span class="pill pill-muted pill-mono">ROADMAP · TRACK 02</span>
+              <span class="card-num">02</span>
+            </div>
+            <h3>
+              <span data-lang="zh">本地 AI / MCP 浏览器桥接</span>
+              <span data-lang="en" style="display:none">Local AI / MCP Browser Bridge</span>
+              <span data-lang="ro" style="display:none">Punte browser AI / MCP locală</span>
+            </h3>
+            <p>
+              <span data-lang="zh">面向 Claude Code、Codex 与 Cursor 的轻量本地桥接插件，让 AI 编程助手经由 localhost 安全读取指定标签页上下文与控制台日志，绝不经过第三方云端中转。</span>
+              <span data-lang="en" style="display:none">Lightweight localhost bridge enabling Claude Code, Codex, and Cursor to safely inspect active tab context and console logs without third-party cloud relays.</span>
+              <span data-lang="ro" style="display:none">Punte locală pentru Claude Code, Codex și Cursor, permițând inspectarea sigură a filei active și a consolei exclusiv pe localhost.</span>
+            </p>
+            <div class="card-footer">
+              <span>Developer Tools · Localhost</span>
+              <a class="card-link" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card" data-status="roadmap">
+            <div class="card-top">
+              <span class="pill pill-muted pill-mono">ROADMAP · TRACK 03</span>
+              <span class="card-num">03</span>
+            </div>
+            <h3>
+              <span data-lang="zh">开源无障碍与专注阅读套件</span>
+              <span data-lang="en" style="display:none">Open Focus &amp; Dyslexia Reader</span>
+              <span data-lang="ro" style="display:none">Cititor accesibil și concentrare</span>
+            </h3>
+            <p>
+              <span data-lang="zh">免登录、零订阅的阅读障碍与 ADHD 辅助扩展：内置 OpenDyslexic / Lexend 易读字体、鼠标跟随阅读标尺、柔和视觉遮罩与本地离线朗读。</span>
+              <span data-lang="en" style="display:none">Free, login-free Dyslexia and ADHD reading toolkit with OpenDyslexic/Lexend fonts, reading ruler, gentle color overlays, and offline speech synthesis.</span>
+              <span data-lang="ro" style="display:none">Suită gratuită pentru dislexie și ADHD cu fonturi OpenDyslexic/Lexend, riglă de citire, filtre vizuale și citire offline.</span>
+            </p>
+            <div class="card-footer">
+              <span>Accessibility · Zero Subscription</span>
+              <a class="card-link" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card" data-status="roadmap">
+            <div class="card-top">
+              <span class="pill pill-muted pill-mono">ROADMAP · TRACK 04</span>
+              <span class="card-num">04</span>
+            </div>
+            <h3>
+              <span data-lang="zh">社交收藏纯本地离线备份</span>
+              <span data-lang="en" style="display:none">Social Bookmarks Local Vault</span>
+              <span data-lang="ro" style="display:none">Arhivă locală pentru salvări sociale</span>
+            </h3>
+            <p>
+              <span data-lang="zh">面向 X、Reddit、小红书等平台的书签收藏纯本地快照归档，防止优质长帖被删或失效，支持一键导出标准 Markdown 沉淀进个人知识库。</span>
+              <span data-lang="en" style="display:none">Pure local offline snapshots for X, Reddit, and social bookmarks so valuable posts survive deletion, with clean Markdown export into your knowledge base.</span>
+              <span data-lang="ro" style="display:none">Arhivare locală offline pentru salvările de pe X și Reddit, protejând postările valoroase împotriva ștergerii, cu export Markdown.</span>
+            </p>
+            <div class="card-footer">
+              <span>Data Sovereignty · Offline Archive</span>
+              <a class="card-link" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Why Visagno / 命名由来 -->
+    <section class="section" id="origin">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / Etymology &amp; Origin</span>
+            <h2>
+              <span data-lang="zh">visagno.com 的命名由来</span>
+              <span data-lang="en" style="display:none">Why Visagno?</span>
+              <span data-lang="ro" style="display:none">Originea numelui Visagno</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">一座海拔 2,727 米的瑞士阿尔卑斯山峰，定义了我们对工具软件的审美与工程标准。</span>
+              <span data-lang="en" style="display:none">An Alpine peak rising 2,727 meters in southern Switzerland—and the metaphor behind our engineering philosophy.</span>
+              <span data-lang="ro" style="display:none">Un vârf alpin de 2.727 metri din sudul Elveției — și standardul după care construim software.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="origin-shell">
+          <div class="origin-card">
+            <img src="./assets/visagno-alpine.jpg" alt="Mount Visagno (Pizzo di Claro) topographic artwork" />
+            <div class="origin-specs">
+              <div class="origin-spec">
+                <div class="origin-spec-label">Peak / 山峰</div>
+                <div class="origin-spec-val">Visagno (Pizzo di Claro)</div>
+              </div>
+              <div class="origin-spec">
+                <div class="origin-spec-label">Elevation / 海拔</div>
+                <div class="origin-spec-val">2,727 m (8,947 ft)</div>
+              </div>
+              <div class="origin-spec">
+                <div class="origin-spec-label">Range / 山脉位置</div>
+                <div class="origin-spec-val">Lepontine Alps · Ticino / Grisons</div>
+              </div>
+              <div class="origin-spec">
+                <div class="origin-spec-label">Alpine Lake / 高山湖泊</div>
+                <div class="origin-spec-val">Lago Canee · 2,198 m</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="origin-prose">
+            <h3>
+              <span data-lang="zh">源自瑞士阿尔卑斯维萨尼奥山（Pizzo di Claro）</span>
+              <span data-lang="en" style="display:none">Named After Mount Visagno (Pizzo di Claro)</span>
+              <span data-lang="ro" style="display:none">Numit după vârful Visagno (Pizzo di Claro)</span>
+            </h3>
+            <p>
+              <span data-lang="zh"><strong>Visagno</strong>（亦称 <em>Pizzo di Claro</em>，中文译作<strong>维萨尼奥山</strong>或<strong>克拉罗峰</strong>）是一座坐落于瑞士南部提契诺州（Ticino）与格劳宾登州（Grisons）交界处、属于勒蓬廷阿尔卑斯山脉（Lepontine Alps）的标志性山峰。它海拔 <strong>2,727 米</strong>，是贝林佐纳区（Distretto di Bellinzona）的最高峰——西侧俯瞰克拉罗（Claro）与克雷夏诺（Cresciano），东侧遥望卡兰卡山谷（Val Calanca），山腰海拔 2,198 米处静卧着澄澈的高山湖泊卡内湖（Lago Canee）。</span>
+              <span data-lang="en" style="display:none"><strong>Visagno</strong>—also known as <em>Pizzo di Claro</em>—rises <strong>2,727 meters (8,947 ft)</strong> in the Lepontine Alps along the border of Ticino and Grisons in southern Switzerland. As the highest summit of the Bellinzona district, it overlooks Claro and Cresciano to the west, Val Calanca to the east, and shelters the high alpine lake <em>Lago Canee</em> at 2,198 meters.</span>
+              <span data-lang="ro" style="display:none"><strong>Visagno</strong> (cunoscut și ca <em>Pizzo di Claro</em>) se înalță la <strong>2.727 metri</strong> în Alpii Lepontini, la granița dintre cantoanele Ticino și Graubünden din sudul Elveției, fiind cel mai înalt vârf din districtul Bellinzona, având pe versantul vestic lacul alpin <em>Lago Canee</em> (2.198 m).</span>
+            </p>
+            <p>
+              <span data-lang="zh">我们用 <strong>visagno.com</strong> 命名这座独立工具工作室，是因为好工具应当像阿尔卑斯高海拔山峰一样：远离信息噪音的澄澈、经得起时间检验的瑞士式克制与精准，以及如山岩般稳固、完全属于你自己的数据主权。</span>
+              <span data-lang="en" style="display:none">We chose <strong>visagno.com</strong> because everyday software should feel like standing above the treeline: crisp and free of noise, engineered with quiet Swiss precision, and rock-solid in protecting your data ownership.</span>
+              <span data-lang="ro" style="display:none">Am ales numele <strong>visagno.com</strong> deoarece instrumentele digitale ar trebui să ofere aceeași claritate alpină: fără zgomot, cu precizie elvețiană și cu datele tale protejate solid pe propriul dispozitiv.</span>
+            </p>
+
+            <div class="origin-pillars">
+              <div class="pillar-box">
+                <strong>
+                  <span data-lang="zh">澄澈无噪</span>
+                  <span data-lang="en" style="display:none">Alpine Clarity</span>
+                  <span data-lang="ro" style="display:none">Claritate</span>
+                </strong>
+                <span>
+                  <span data-lang="zh">零广告、零弹窗、零强制登录，打开即用。</span>
+                  <span data-lang="en" style="display:none">No ads, no popups, no account walls.</span>
+                  <span data-lang="ro" style="display:none">Fără reclame, fără conturi obligatorii.</span>
+                </span>
+              </div>
+              <div class="pillar-box">
+                <strong>
+                  <span data-lang="zh">克制精准</span>
+                  <span data-lang="en" style="display:none">Quiet Precision</span>
+                  <span data-lang="ro" style="display:none">Precizie</span>
+                </strong>
+                <span>
+                  <span data-lang="zh">拥抱 MV3、OPFS 与 WASM 等浏览器原生能力。</span>
+                  <span data-lang="en" style="display:none">Native MV3, OPFS &amp; SQLite WASM craft.</span>
+                  <span data-lang="ro" style="display:none">Arhitectură nativă MV3, OPFS și WASM.</span>
+                </span>
+              </div>
+              <div class="pillar-box">
+                <strong>
+                  <span data-lang="zh">磐石主权</span>
+                  <span data-lang="en" style="display:none">Rock-Solid Ownership</span>
+                  <span data-lang="ro" style="display:none">Control total</span>
+                </strong>
+                <span>
+                  <span data-lang="zh">数据永久留在本机与标准 Markdown 中，不锁生态。</span>
+                  <span data-lang="en" style="display:none">Data stays on your disk in open formats.</span>
+                  <span data-lang="ro" style="display:none">Datele rămân local în formate deschise.</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Engineering Principles -->
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / Engineering Principles</span>
+            <h2>
+              <span data-lang="zh">我们的四条工程底线</span>
+              <span data-lang="en" style="display:none">Four Non-Negotiable Principles</span>
+              <span data-lang="ro" style="display:none">Patru principii de inginerie</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-top"><span class="pill pill-emerald pill-mono">01</span></div>
+            <h3>
+              <span data-lang="zh">架构级零联网</span>
+              <span data-lang="en" style="display:none">Zero Network by CSP</span>
+              <span data-lang="ro" style="display:none">Zero rețea prin CSP</span>
+            </h3>
+            <p>
+              <span data-lang="zh">在 <code>manifest.json</code> 显式声明 <code>connect-src 'none'</code>，从浏览器底层物理阻断一切外联请求。</span>
+              <span data-lang="en" style="display:none">Enforces <code>connect-src 'none'</code> in Manifest V3 so extension pages cannot transmit data externally.</span>
+              <span data-lang="ro" style="display:none">Impune <code>connect-src 'none'</code> în Manifest V3 pentru a bloca fizic orice cerere externă.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-accent pill-mono">02</span></div>
+            <h3>
+              <span data-lang="zh">最小权限申请</span>
+              <span data-lang="en" style="display:none">Minimal Permissions</span>
+              <span data-lang="ro" style="display:none">Permisiuni minime</span>
+            </h3>
+            <p>
+              <span data-lang="zh">每一项浏览器权限都有唯一明确的本地用途，拒绝 cookies 等无关高危权限，并在产品页公开说明。</span>
+              <span data-lang="en" style="display:none">Every permission serves one transparent local purpose—no cookies, no hidden background harvesting.</span>
+              <span data-lang="ro" style="display:none">Fiecare permisiune are un singur scop local, documentat public și transparent.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-violet pill-mono">03</span></div>
+            <h3>
+              <span data-lang="zh">MIT 开源可审计</span>
+              <span data-lang="en" style="display:none">MIT Open Source</span>
+              <span data-lang="ro" style="display:none">Open Source MIT</span>
+            </h3>
+            <p>
+              <span data-lang="zh">不靠口头承诺建立信任，核心扩展全部开源在 GitHub，欢迎每一位开发者审查源码与提交 PR。</span>
+              <span data-lang="en" style="display:none">Trust is verified, not claimed. Core extensions are published under the MIT license on GitHub.</span>
+              <span data-lang="ro" style="display:none">Încrederea se verifică în cod. Extensiile noastre principale sunt publicate sub licență MIT pe GitHub.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-muted pill-mono">04</span></div>
+            <h3>
+              <span data-lang="zh">标准格式不锁定</span>
+              <span data-lang="en" style="display:none">Open Export Formats</span>
+              <span data-lang="ro" style="display:none">Formate deschise</span>
+            </h3>
+            <p>
+              <span data-lang="zh">支持一键导出标准 Markdown 与 YAML Frontmatter，无缝衔接 Obsidian、Logseq 与任何本地工作流。</span>
+              <span data-lang="en" style="display:none">Clean Markdown + YAML Frontmatter export ensures your knowledge never gets trapped inside a tool.</span>
+              <span data-lang="ro" style="display:none">Export curat în Markdown și YAML Frontmatter, compatibil cu Obsidian, Logseq și orice editor local.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        © 2026 <strong>Visagno</strong> · Inspired by Pizzo di Claro (2,727 m) · MIT Open Source ·
+        <a href="mailto:loemkie@163.com">loemkie@163.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="./pagerecall/">PageRecall</a>
+        <a href="./pagerecall/privacy/">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en" style="display:none">Privacy Policy</span>
+          <span data-lang="ro" style="display:none">Confidențialitate</span>
+        </a>
+        <a href="./support/">
+          <span data-lang="zh">开源支持</span>
+          <span data-lang="en" style="display:none">Support</span>
+          <span data-lang="ro" style="display:none">Susține</span>
+        </a>
+        <a href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

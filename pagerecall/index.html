@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageRecall — Instant Full-Text History Search &amp; Tag Bookmarks | Visagno</title>
+  <meta name="description" content="PageRecall is a 100% local, zero-network Chrome Manifest V3 extension for instant full-text history search, tag-grouped bookmarks, and direct Obsidian Markdown export." />
+  <link rel="canonical" href="https://visagno.com/pagerecall/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:title" content="PageRecall — Instant Full-Text History Search &amp; Tag Bookmarks" />
+  <meta property="og:description" content="Local SQLite WASM + OPFS FTS5 full-text browser history search with tag groups and 1-click Obsidian export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/pagerecall/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">
+          <span data-lang="zh">首页</span>
+          <span data-lang="en" style="display:none">Home</span>
+          <span data-lang="ro" style="display:none">Acasă</span>
+        </a>
+        <a class="active" href="../pagerecall/">PageRecall</a>
+        <a href="../#origin">
+          <span data-lang="zh">命名由来</span>
+          <span data-lang="en" style="display:none">Origin</span>
+          <span data-lang="ro" style="display:none">Origine</span>
+        </a>
+        <a href="../pagerecall/privacy/">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en" style="display:none">Privacy</span>
+          <span data-lang="ro" style="display:none">Confidențialitate</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="hero-kicker">
+          <span class="pill pill-emerald pill-mono">PageRecall v1.1.0</span>
+          <span class="pill pill-muted pill-mono">Chrome MV3 · Zero Network · MIT</span>
+        </div>
+        <h1>
+          <span data-lang="zh">PageRecall — 本地网页全文秒搜、<br />标签分组与 Obsidian 笔记归档</span>
+          <span data-lang="en" style="display:none">PageRecall — Instant Full-Text<br />History Search &amp; Tag Bookmarks</span>
+          <span data-lang="ro" style="display:none">PageRecall — Căutare full-text în istoric,<br />etichete și export Obsidian</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="zh">记得看过那段话，却忘了网页标题？PageRecall 内置 SQLite WASM + OPFS FTS5 引擎，自动将读过的网页正文保存在本机，0.3 ms 毫秒检索、按标签分组管理，并零后端直写本地 Obsidian 仓库。</span>
+          <span data-lang="en" style="display:none">Turn Chrome into a private, full-text knowledge workspace powered by SQLite WASM (OPFS FTS5). Automatically indexes pages you read, organizes them into custom tag groups, and writes Markdown straight to your local Obsidian folder.</span>
+          <span data-lang="ro" style="display:none">Transformă Chrome într-o bază personală de cunoștințe cu SQLite WASM (OPFS FTS5), grupuri de etichete și export direct în Obsidian, 100% local.</span>
+        </p>
+        <div class="hero-actions">
+          <!-- #TODO: Chrome Web Store 过审后替换为真实商店链接 -->
+          <a class="btn btn-primary" href="#install">
+            <span data-lang="zh">安装 Chrome 扩展（商店审核中）</span>
+            <span data-lang="en" style="display:none">Add to Chrome (Store Review)</span>
+            <span data-lang="ro" style="display:none">Adaugă în Chrome (În curând)</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">
+            <span data-lang="zh">GitHub 源码与发布包</span>
+            <span data-lang="en" style="display:none">GitHub Source &amp; Releases</span>
+            <span data-lang="ro" style="display:none">Cod sursă și versiuni GitHub</span>
+          </a>
+          <a class="btn btn-ghost" href="../pagerecall/privacy/">
+            <span data-lang="zh">查看隐私声明</span>
+            <span data-lang="en" style="display:none">Privacy Policy</span>
+            <span data-lang="ro" style="display:none">Politică de confidențialitate</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Capabilities</span>
+            <h2>
+              <span data-lang="zh">四大核心能力</span>
+              <span data-lang="en" style="display:none">Core Capabilities</span>
+              <span data-lang="ro" style="display:none">Funcționalități principale</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top"><span class="pill pill-accent pill-mono">01 · SQLite WASM + OPFS FTS5</span></div>
+            <h3>
+              <span data-lang="zh">自动全文索引，0.3 ms 毫秒检索</span>
+              <span data-lang="en" style="display:none">Automatic Full-Text Indexing</span>
+              <span data-lang="ro" style="display:none">Indexare automată full-text</span>
+            </h3>
+            <p>
+              <span data-lang="zh">正常浏览网页停留满 3 秒即自动提取纯净正文写入本机 SQLite 数据库；内置中文分词与多语言无重音匹配，在地址栏输入 <code>pr 关键词</code> 即可秒级定位。</span>
+              <span data-lang="en" style="display:none">Pages viewed for 3+ seconds are cleaned with Readability and indexed into local SQLite FTS5. Search via the workspace tab or type <code>pr</code> directly in the Chrome Omnibox.</span>
+              <span data-lang="ro" style="display:none">Paginile vizitate peste 3 secunde sunt curățate și indexate local în SQLite FTS5. Caută din pagina dedicată sau tastând <code>pr</code> în bara de adrese.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-accent pill-mono">02 · Tag-Grouped Super Bookmarks</span></div>
+            <h3>
+              <span data-lang="zh">比收藏夹更好用的标签分组工作台</span>
+              <span data-lang="en" style="display:none">Tag-Grouped Super Bookmarks</span>
+              <span data-lang="ro" style="display:none">Marcaje grupate pe etichete</span>
+            </h3>
+            <p>
+              <span data-lang="zh">无需手动到处收藏，浏览过的网页默认自动入库；左侧内置「重点关注」「演示环境」「技术分享」「微信转发」「开源框架」等分组并支持自定义标签，加星或打标内容永不过期清理。</span>
+              <span data-lang="en" style="display:none">Everything is indexed automatically while you browse. Star key pages or organize them into custom tag groups from either the search workspace or popup; starred and tagged items are never auto-pruned.</span>
+              <span data-lang="ro" style="display:none">Toate paginile sunt indexate automat; marchează cu stea sau organizează-le pe etichete personalizate direct din popup sau pagina de căutare.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-accent pill-mono">03 · File System Access API</span></div>
+            <h3>
+              <span data-lang="zh">零后端直写本地 Obsidian 仓库</span>
+              <span data-lang="en" style="display:none">Direct Local Obsidian Vault Export</span>
+              <span data-lang="ro" style="display:none">Export direct în Obsidian local</span>
+            </h3>
+            <p>
+              <span data-lang="zh">绑定一次本机 Obsidian 目录，单条或整组按标签自动建子目录写入带 YAML Frontmatter 的 Markdown 笔记；也支持一键复制 Markdown 或下载 <code>.md</code> 适配 Notion、Logseq 与语雀。</span>
+              <span data-lang="en" style="display:none">Bind a local Obsidian folder once and write single pages or entire tag groups into tag-named subfolders with YAML Frontmatter—or 1-click copy/download Markdown for any notes app.</span>
+              <span data-lang="ro" style="display:none">Selectează o singură dată un folder Obsidian local pentru a salva pagini individuale sau grupuri întregi în subfoldere pe etichete, cu YAML Frontmatter.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="pill pill-emerald pill-mono">04 · Privacy by Architecture</span></div>
+            <h3>
+              <span data-lang="zh">架构级零联网与隐私防护</span>
+              <span data-lang="en" style="display:none">Privacy by Architecture</span>
+              <span data-lang="ro" style="display:none">Confidențialitate prin arhitectură</span>
+            </h3>
+            <p>
+              <span data-lang="zh">自动跳过无痕模式、含密码框登录页、网银/支付敏感域名及搜索引擎空白首页；自动剥离 URL 中的 token 与追踪参数，并通过 <code>connect-src 'none'</code> 锁死外联通道。</span>
+              <span data-lang="en" style="display:none">Automatically skips Incognito tabs, password pages, banking/auth domains, and search homepages; strips secret/tracking URL parameters and blocks all outbound connections via CSP.</span>
+              <span data-lang="ro" style="display:none">Omite automat modul Incognito, paginile cu parole și domeniile bancare; elimină parametrii sensibili din URL și blochează conexiunile externe prin CSP.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="permissions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / Transparency</span>
+            <h2>
+              <span data-lang="zh">权限透明说明</span>
+              <span data-lang="en" style="display:none">Transparent Permissions</span>
+              <span data-lang="ro" style="display:none">Transparența permisiunilor</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">每一项权限都有明确且唯一的本地用途，不申请 cookies、webRequest 等无关高危权限。</span>
+              <span data-lang="en" style="display:none">Every declared permission serves one strict local-only purpose.</span>
+              <span data-lang="ro" style="display:none">Fiecare permisiune declarată are un singur scop strict local.</span>
+            </p>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>
+                <span data-lang="zh">用途说明</span>
+                <span data-lang="en" style="display:none">Purpose</span>
+                <span data-lang="ro" style="display:none">Scop</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>http://*/*</code>, <code>https://*/*</code></td>
+              <td>
+                <span data-lang="zh">在普通网页停留 3 秒后本地提取标题与正文用于全文索引（自动跳过隐私/密码页）。</span>
+                <span data-lang="en" style="display:none">Extract cleaned page text locally after 3 seconds of reading for full-text search (skips sensitive/password pages).</span>
+                <span data-lang="ro" style="display:none">Extrage local textul paginii după 3 secunde de citire pentru căutare full-text (omite paginile sensibile).</span>
+              </td>
+            </tr>
+            <tr>
+              <td><code>storage</code>, <code>unlimitedStorage</code></td>
+              <td>
+                <span data-lang="zh">在浏览器本地保存你的语言设置、排除域名、待入库队列与 OPFS SQLite 索引库。</span>
+                <span data-lang="en" style="display:none">Store local preferences, domain exclusions, capture queue, and OPFS SQLite database without hitting small quota caps.</span>
+                <span data-lang="ro" style="display:none">Stochează preferințele locale, excluderile și baza de date SQLite OPFS fără limite restrictive.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><code>offscreen</code>, <code>alarms</code></td>
+              <td>
+                <span data-lang="zh">在后台托管专用 SQLite WASM Worker，并定期执行未提交队列兜底与过期清理。</span>
+                <span data-lang="en" style="display:none">Host the dedicated SQLite WASM worker and run periodic queue flush and retention cleanup alarms.</span>
+                <span data-lang="ro" style="display:none">Găzduiește worker-ul SQLite WASM și rulează periodic curățarea și sincronizarea cozii locale.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><code>tabs</code></td>
+              <td>
+                <span data-lang="zh">监听单页应用（SPA）URL 切换、打开/聚焦搜索页，以及在弹窗中为当前标签页一键打标。</span>
+                <span data-lang="en" style="display:none">Detect SPA URL changes, focus the search tab, and enable 1-click popup tagging for the active tab.</span>
+                <span data-lang="ro" style="display:none">Detectează schimbările de URL SPA, deschide pagina de căutare și permite etichetarea rapidă a filei curente.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / FAQ</span>
+            <h2>
+              <span data-lang="zh">常见问题 FAQ</span>
+              <span data-lang="en" style="display:none">Frequently Asked Questions</span>
+              <span data-lang="ro" style="display:none">Întrebări frecvente</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-lang="zh">我的浏览正文数据存在哪里？开发者能看到吗？</span>
+              <span data-lang="en" style="display:none">Where is my indexed text stored? Can the developer see it?</span>
+              <span data-lang="ro" style="display:none">Unde sunt stocate datele mele? Le poate vedea dezvoltatorul?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">全部数据仅存储在你本机 Chrome 的 Origin Private File System (OPFS) SQLite 数据库中。PageRecall 没有任何后端服务器，也无法发起任何外部网络请求，开发者永远看不到你的数据。</span>
+              <span data-lang="en" style="display:none">Everything is stored solely in your local Chrome Origin Private File System (OPFS) SQLite database. PageRecall has no backend server and enforces connect-src 'none', so nobody can access your data.</span>
+              <span data-lang="ro" style="display:none">Totul este stocat exclusiv local în baza de date SQLite (OPFS) din Chrome. PageRecall nu are server și blochează orice conexiune externă.</span>
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">扩展升级后，之前索引的历史和标签会丢失吗？</span>
+              <span data-lang="en" style="display:none">Will upgrading the extension erase my history or tags?</span>
+              <span data-lang="ro" style="display:none">Actualizarea extensiei îmi va șterge istoricul sau etichetele?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">不会。通过 Chrome 商店自动更新，或本地测试时覆盖原目录并点击刷新，SQLite 数据库会自动兼容迁移，原有历史记录、星标和标签全部完整保留。</span>
+              <span data-lang="en" style="display:none">No. Automatic Chrome Web Store updates (or overwriting the same unpacked folder and clicking Reload) preserve your OPFS database and automatically migrate schema updates.</span>
+              <span data-lang="ro" style="display:none">Nu. Actualizările păstrează baza de date OPFS și migrează automat schema, păstrând istoricul și etichetele.</span>
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">如果我不用 Obsidian，也能导出笔记吗？</span>
+              <span data-lang="en" style="display:none">Can I export notes if I don't use Obsidian?</span>
+              <span data-lang="ro" style="display:none">Pot exporta notițe dacă nu folosesc Obsidian?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">可以。每条搜索结果都自带「复制 MD」和「.md 下载」按钮，生成的标准 Markdown 带完整元信息，可直接粘贴进 Notion、语雀、Logseq 或 Apple Notes。</span>
+              <span data-lang="en" style="display:none">Yes. Every search result includes 1-click Copy MD and Download .md buttons formatted with clean Markdown and YAML Frontmatter compatible with Logseq, Notion, and any Markdown editor.</span>
+              <span data-lang="ro" style="display:none">Da. Fiecare rezultat are butoane pentru copiere Markdown și descărcare .md compatibile cu Logseq, Notion sau orice editor Markdown.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../pagerecall/privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+        <a href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

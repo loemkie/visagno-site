@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PageRecall | Visagno</title>
+  <meta name="description" content="Official Privacy Policy for PageRecall Chrome Extension by Visagno. 100% local storage, zero data collection, zero network transmission." />
+  <link rel="canonical" href="https://visagno.com/pagerecall/privacy/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script src="../../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../">
+          <span data-lang="zh">首页</span>
+          <span data-lang="en" style="display:none">Home</span>
+          <span data-lang="ro" style="display:none">Acasă</span>
+        </a>
+        <a href="../../pagerecall/">PageRecall</a>
+        <a href="../../#origin">
+          <span data-lang="zh">命名由来</span>
+          <span data-lang="en" style="display:none">Origin</span>
+          <span data-lang="ro" style="display:none">Origine</span>
+        </a>
+        <a class="active" href="../../pagerecall/privacy/">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en" style="display:none">Privacy</span>
+          <span data-lang="ro" style="display:none">Confidențialitate</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-shell">
+      <span class="pill pill-emerald pill-mono">Chrome Web Store Compliant · Zero Network</span>
+      <h1>
+        <span data-lang="zh">PageRecall 隐私政策（Privacy Policy）</span>
+        <span data-lang="en" style="display:none">PageRecall Privacy Policy</span>
+        <span data-lang="ro" style="display:none">Politica de confidențialitate PageRecall</span>
+      </h1>
+      <div class="doc-meta">
+        Effective Date: December 13, 2026 · Publisher: Visagno (visagno.com) · Contact: <a href="mailto:loemkie@163.com">loemkie@163.com</a>
+      </div>
+
+      <div class="callout">
+        <span data-lang="zh"><strong>核心承诺：</strong>PageRecall 是一款 100% 纯本地运行的开源浏览器扩展。我们<strong>不收集、不传输、不存储、不出售</strong>任何用户的浏览历史、网页正文、标签或个人身份信息。所有数据仅保存在你的本机浏览器中。</span>
+        <span data-lang="en" style="display:none"><strong>Core Commitment:</strong> PageRecall is a 100% local-first open-source browser extension. We do <strong>not</strong> collect, transmit, store on external servers, or sell any browsing history, page content, tags, or personal information. All data remains exclusively on your local device.</span>
+        <span data-lang="ro" style="display:none"><strong>Angajament principal:</strong> PageRecall este o extensie open-source 100% locală. Nu colectăm, nu transmitem, nu stocăm pe servere externe și nu vindem istoricul de navigare, conținutul paginilor sau datele personale.</span>
+      </div>
+
+      <h2>
+        <span data-lang="zh">1. 本地处理与严格零联网架构</span>
+        <span data-lang="en" style="display:none">1. Local-Only Processing &amp; Zero Network Architecture</span>
+        <span data-lang="ro" style="display:none">1. Procesare exclusiv locală și zero conexiuni externe</span>
+      </h2>
+      <p>
+        <span data-lang="zh">当你启用 PageRecall 并正常浏览公开网页（停留超过 3 秒）时，扩展会在你的本地设备中提取页面标题、清理后的正文文本、规范化网址与访问时间，并将其写入浏览器本地的 Origin Private File System (OPFS) SQLite 数据库，同时在本地 <code>chrome.storage.local</code> 中保存你的偏好设置（如界面语言、保留天数、排除域名与预设标签）。</span>
+        <span data-lang="en" style="display:none">When enabled, PageRecall locally extracts the page title, cleaned article text, normalized URL, and visit timestamp after you view a webpage for 3 seconds, storing them solely inside your browser's local Origin Private File System (OPFS) SQLite database. User settings (language, retention period, excluded domains, and preset tags) are stored locally in <code>chrome.storage.local</code>.</span>
+        <span data-lang="ro" style="display:none">Când este activat, PageRecall extrage local titlul paginii, textul curățat și URL-ul normalizat după 3 secunde de citire, salvându-le exclusiv în baza locală SQLite (OPFS). Setările sunt salvate local în <code>chrome.storage.local</code>.</span>
+      </p>
+      <p>
+        <span data-lang="zh">PageRecall 在 <code>manifest.json</code> 中强制配置了 <code>content_security_policy.extension_pages: "connect-src 'none'"</code>，从浏览器底层禁止扩展页面向任何远程服务器发起网络请求，无任何第三方统计（Analytics）、埋点或广告 SDK。</span>
+        <span data-lang="en" style="display:none">PageRecall enforces <code>connect-src 'none'</code> in its Manifest V3 Content Security Policy, technically blocking extension pages from making any outbound network requests. The extension contains no analytics, telemetry, remote code, or advertising SDKs.</span>
+        <span data-lang="ro" style="display:none">PageRecall impune <code>connect-src 'none'</code> în politica CSP Manifest V3, blocând tehnic orice cerere de rețea către servere externe. Nu există telemetrie sau SDK-uri publicitare.</span>
+      </p>
+
+      <h2>
+        <span data-lang="zh">2. 内置隐私保护与自动跳过机制</span>
+        <span data-lang="en" style="display:none">2. Built-in Privacy Safeguards</span>
+        <span data-lang="ro" style="display:none">2. Măsuri integrate de protecție a confidențialității</span>
+      </h2>
+      <ul>
+        <li>
+          <span data-lang="zh"><strong>无痕窗口自动跳过：</strong>不会索引任何无痕/隐私浏览窗口中的页面。</span>
+          <span data-lang="en" style="display:none"><strong>Incognito Protection:</strong> Pages opened in Incognito or private windows are never indexed.</span>
+          <span data-lang="ro" style="display:none"><strong>Protecție Incognito:</strong> Paginile din ferestre Incognito nu sunt indexate niciodată.</span>
+        </li>
+        <li>
+          <span data-lang="zh"><strong>密码页与敏感域名跳过：</strong>自动跳过包含密码输入框（<code>input[type="password"]</code>）的页面、银行与支付域名以及浏览器内置设置页，用户也可随时自定义排除任意域名。</span>
+          <span data-lang="en" style="display:none"><strong>Sensitive &amp; Password Pages:</strong> Pages containing password inputs, banking/payment domains, and browser internal pages are automatically skipped. Users can exclude any additional domain at any time.</span>
+          <span data-lang="ro" style="display:none"><strong>Pagini sensibile și parole:</strong> Paginile cu câmpuri de parolă, domeniile bancare și paginile interne ale browserului sunt omise automat.</span>
+        </li>
+        <li>
+          <span data-lang="zh"><strong>URL 敏感参数清理：</strong>入库前自动移除常见追踪参数（如 <code>utm_*</code>）与敏感令牌参数（如 <code>token</code>、<code>code</code>、<code>key</code>）。</span>
+          <span data-lang="en" style="display:none"><strong>URL Sanitization:</strong> Tracking parameters (<code>utm_*</code>) and sensitive query parameters (<code>token</code>, <code>code</code>, <code>key</code>) are stripped before local indexing.</span>
+          <span data-lang="ro" style="display:none"><strong>Curățare URL:</strong> Parametrii de urmărire și parametrii sensibili (<code>token</code>, <code>code</code>, <code>key</code>) sunt eliminați înainte de indexare.</span>
+        </li>
+      </ul>
+
+      <h2>
+        <span data-lang="zh">3. 本地文件夹导出（File System Access API）</span>
+        <span data-lang="en" style="display:none">3. Optional Local Folder Export (Obsidian / Markdown)</span>
+        <span data-lang="ro" style="display:none">3. Export opțional în folder local (Obsidian / Markdown)</span>
+      </h2>
+      <p>
+        <span data-lang="zh">当且仅当你主动点击「选择目录」并授权本机文件夹（例如本地 Obsidian 仓库目录）时，PageRecall 才会使用浏览器原生的 File System Access API 将你指定的记录写入该目录为 <code>.md</code> 文件，目录句柄仅保存在本机 IndexedDB 中，不会离开你的电脑。</span>
+        <span data-lang="en" style="display:none">Only when you explicitly select a local folder (such as an Obsidian vault directory) via the browser's File System Access API will PageRecall write Markdown (<code>.md</code>) files to that folder. The directory handle is stored strictly in local IndexedDB and never leaves your computer.</span>
+        <span data-lang="ro" style="display:none">Doar atunci când alegi explicit un folder local prin File System Access API, PageRecall va scrie fișiere Markdown (<code>.md</code>) în acel folder. Referința rămâne strict locală în IndexedDB.</span>
+      </p>
+
+      <h2>
+        <span data-lang="zh">4. Chrome Web Store Limited Use 合规声明</span>
+        <span data-lang="en" style="display:none">4. Chrome Web Store Limited Use Compliance</span>
+        <span data-lang="ro" style="display:none">4. Conformitate Chrome Web Store Limited Use</span>
+      </h2>
+      <p>
+        <span data-lang="zh">PageRecall 对通过浏览器权限访问的一切信息的使用均严格遵守 Chrome Web Store 用户数据政策（包括 Limited Use 要求）：数据仅用于向你本人提供本地全文历史搜索、标签管理与本地 Markdown 导出功能，绝不向任何第三方转让、出售或用于广告投放与 AI 训练。</span>
+        <span data-lang="en" style="display:none">PageRecall's use of information received from browser APIs strictly adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used solely to provide local full-text history search, tag organization, and local Markdown export directly to you, and is never transferred to third parties, used for advertising, or used for AI model training.</span>
+        <span data-lang="ro" style="display:none">Utilizarea datelor respectă strict Politica de date Chrome Web Store, inclusiv cerințele Limited Use: datele sunt folosite exclusiv local pentru căutare, etichetare și export Markdown.</span>
+      </p>
+
+      <h2>
+        <span data-lang="zh">5. 用户控制与数据删除</span>
+        <span data-lang="en" style="display:none">5. User Control &amp; Data Deletion</span>
+        <span data-lang="ro" style="display:none">5. Controlul utilizatorului și ștergerea datelor</span>
+      </h2>
+      <p>
+        <span data-lang="zh">你可以随时在 PageRecall 中暂停索引、删除单条记录、一键清空全部本地索引，或直接卸载扩展以彻底删除浏览器为该扩展分配的全部本地存储数据。</span>
+        <span data-lang="en" style="display:none">You may pause indexing, delete individual records, clear the entire local index from Settings at any time, or uninstall the extension to permanently erase all locally stored extension data.</span>
+        <span data-lang="ro" style="display:none">Poți pune pauză indexării, șterge înregistrări individuale, goli întregul index local din Setări sau dezinstala extensia pentru a șterge definitiv toate datele locale.</span>
+      </p>
+
+      <h2>
+        <span data-lang="zh">6. 联系方式</span>
+        <span data-lang="en" style="display:none">6. Contact Us</span>
+        <span data-lang="ro" style="display:none">6. Contact</span>
+      </h2>
+      <p>
+        <span data-lang="zh">如对本隐私政策或数据安全有任何疑问，请通过邮件联系我们：</span>
+        <span data-lang="en" style="display:none">If you have any questions about this Privacy Policy, please contact us at:</span>
+        <span data-lang="ro" style="display:none">Pentru întrebări legate de această politică de confidențialitate, ne poți contacta la:</span>
+        <a href="mailto:loemkie@163.com"><strong>loemkie@163.com</strong></a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="../../">Home</a>
+        <a href="../../pagerecall/">PageRecall</a>
+        <a href="../../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
