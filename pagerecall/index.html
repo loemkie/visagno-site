@@ -3,17 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PageRecall — Instant Full-Text History Search &amp; Tag Bookmarks | Visagno</title>
-  <meta name="description" content="PageRecall is a 100% local, zero-network Chrome Manifest V3 extension for instant full-text history search, tag-grouped bookmarks, and direct Obsidian Markdown export." />
+  <title>PageRecall — 本地网页全文秒搜、标签分组与 Obsidian 归档 | Visagno</title>
+  <meta name="description" content="PageRecall 是 100% 本地、零联网的 Chrome 扩展：自动索引读过的网页正文，本机全文搜索，按标签分组，并导出 Markdown 到 Obsidian。" />
   <link rel="canonical" href="https://visagno.com/pagerecall/" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:title" content="PageRecall — Instant Full-Text History Search &amp; Tag Bookmarks" />
-  <meta property="og:description" content="Local SQLite WASM + OPFS FTS5 full-text browser history search with tag groups and 1-click Obsidian export." />
+  <meta property="og:title" content="PageRecall — 本地网页全文秒搜、标签分组与 Obsidian 归档" />
+  <meta property="og:description" content="本机 SQLite 全文搜索浏览历史，标签分组，一键导出 Obsidian Markdown。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visagno.com/pagerecall/" />
   <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
-  <link rel="stylesheet" href="../assets/style.css" />
-  <script src="../assets/app.js" defer></script>
+  <meta property="og:locale" content="zh_CN" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PageRecall",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://visagno.com/pagerecall/",
+        "description": "100% 本地、零联网的 Chrome 扩展，用于本机全文搜索浏览历史、标签分组，并导出 Markdown 到 Obsidian。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Visagno",
+          "url": "https://visagno.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "我的浏览正文数据存在哪里？开发者能看到吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "全部数据仅存储在你本机 Chrome 的 Origin Private File System (OPFS) SQLite 数据库中。PageRecall 没有任何后端服务器，也无法发起任何外部网络请求，开发者永远看不到你的数据。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "扩展升级后，之前索引的历史和标签会丢失吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。通过 Chrome 商店自动更新，或本地测试时覆盖原目录并点击刷新，SQLite 数据库会自动兼容迁移，原有历史记录、星标和标签全部完整保留。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如果我不用 Obsidian，也能导出笔记吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。每条搜索结果都自带「复制 MD」和「.md 下载」按钮，生成的标准 Markdown 带完整元信息，可直接粘贴进 Notion、语雀、Logseq 或 Apple Notes。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/style.css?v=20261230" />
+  <script src="../assets/app.js?v=20261230" defer></script>
 </head>
 <body>
   <header class="site-header">

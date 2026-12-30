@@ -3,22 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visagno — Local-First Independent Browser Tools</title>
-  <meta name="description" content="Named after Mount Visagno (Pizzo di Claro, 2,727 m) in the Swiss Alps. Independent studio building 100% local-first, zero-network browser extensions and web tools crafted by an independent studio." />
+  <title>Visagno — 把浏览器数据主权还给用户</title>
+  <meta name="description" content="Visagno 是纯本地独立工具工作室。不设账号墙、不上传浏览记录、不植入广告与追踪。主打 PageRecall：本机全文搜索浏览历史，并导出到 Obsidian。" />
   <link rel="canonical" href="https://visagno.com/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:site_name" content="Visagno" />
-  <meta property="og:title" content="Visagno — Local-First Independent Browser Tools" />
-  <meta property="og:description" content="Zero backend, zero tracking, local-first browser tools engineered with alpine clarity and speed." />
+  <meta property="og:title" content="Visagno — 把浏览器数据主权还给用户" />
+  <meta property="og:description" content="纯本地独立工具工作室。零后端、零追踪，PageRecall 在本机全文搜索浏览记录并导出 Markdown。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://visagno.com/" />
   <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Visagno — Local-First Independent Browser Tools" />
-  <meta name="twitter:description" content="100% local-first, zero-network browser extensions including PageRecall." />
+  <meta name="twitter:title" content="Visagno — 把浏览器数据主权还给用户" />
+  <meta name="twitter:description" content="纯本地浏览器工具工作室，主打 PageRecall 本机全文历史搜索。" />
   <meta name="twitter:image" content="https://visagno.com/assets/og-cover.jpg" />
-  <link rel="stylesheet" href="./assets/style.css" />
-  <script src="./assets/app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://visagno.com/#org",
+        "name": "Visagno",
+        "url": "https://visagno.com/",
+        "email": "loemkie@163.com",
+        "logo": "https://visagno.com/assets/favicon.svg",
+        "description": "独立工具工作室，制作 100% 本地运行、零联网的浏览器扩展与轻量工具。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://visagno.com/#website",
+        "url": "https://visagno.com/",
+        "name": "Visagno",
+        "inLanguage": ["zh-CN", "en", "ro"],
+        "publisher": { "@id": "https://visagno.com/#org" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./assets/style.css?v=20261230" />
+  <script src="./assets/app.js?v=20261230" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -71,9 +96,9 @@
               <span class="pill pill-muted pill-mono">ZERO NETWORK · PRIVACY-FIRST</span>
             </div>
             <h1>
-              <span data-lang="zh">把浏览器数据主权还给用户<br />构建澄澈、纯本地的独立工具</span>
-              <span data-lang="en" style="display:none">Local-First Browser Tools<br />Built with Alpine Clarity</span>
-              <span data-lang="ro" style="display:none">Instrumente locale de browser<br />Create cu claritate alpină</span>
+              <span data-lang="zh"><span class="hero-line">把浏览器数据主权还给用户</span><span class="hero-line">构建澄澈、纯本地的独立工具</span></span>
+              <span data-lang="en" style="display:none"><span class="hero-line">Local-First Browser Tools</span><span class="hero-line">Built with Alpine Clarity</span></span>
+              <span data-lang="ro" style="display:none"><span class="hero-line">Instrumente locale de browser</span><span class="hero-line">Create cu claritate alpină</span></span>
             </h1>
             <p class="lead">
               <span data-lang="zh">Visagno 是一家专注纯本地架构的独立工具工作室。不设账号墙、不上传浏览记录、不植入广告与追踪——每一款扩展都在你的设备本地闭环运行，权限透明克制。</span>
@@ -112,33 +137,33 @@
           <div class="metric-cell">
             <div class="metric-value">0 KB</div>
             <div class="metric-label">
-              <span data-lang="zh">云端上传与追踪数据（CSP 物理零联网）</span>
-              <span data-lang="en" style="display:none">Cloud upload &amp; telemetry (CSP enforced)</span>
-              <span data-lang="ro" style="display:none">Date trimise în cloud (CSP strict)</span>
+              <span data-lang="zh">云端上传与追踪数据</span>
+              <span data-lang="en" style="display:none">Cloud upload and tracking</span>
+              <span data-lang="ro" style="display:none">Date trimise în cloud</span>
             </div>
           </div>
           <div class="metric-cell">
             <div class="metric-value">0.3 ms</div>
             <div class="metric-label">
-              <span data-lang="zh">本机 SQLite WASM + OPFS 全文检索响应</span>
-              <span data-lang="en" style="display:none">Local SQLite WASM + OPFS FTS5 latency</span>
-              <span data-lang="ro" style="display:none">Latență căutare locală SQLite FTS5</span>
+              <span data-lang="zh">本机全文检索响应</span>
+              <span data-lang="en" style="display:none">Local full-text search latency</span>
+              <span data-lang="ro" style="display:none">Latență căutare locală</span>
             </div>
           </div>
           <div class="metric-cell">
             <div class="metric-value">MV3</div>
             <div class="metric-label">
-              <span data-lang="zh">原生 Chrome Manifest V3 最小权限架构</span>
-              <span data-lang="en" style="display:none">Native Chrome Manifest V3 minimal permissions</span>
-              <span data-lang="ro" style="display:none">Feedback deschis și auditabil</span>
+              <span data-lang="zh">Chrome MV3 最小权限架构</span>
+              <span data-lang="en" style="display:none">Chrome MV3 minimal permissions</span>
+              <span data-lang="ro" style="display:none">Permisiuni minime Chrome MV3</span>
             </div>
           </div>
           <div class="metric-cell">
             <div class="metric-value">2,727 m</div>
             <div class="metric-label">
-              <span data-lang="zh">灵感源自瑞士阿尔卑斯维萨尼奥山海拔</span>
-              <span data-lang="en" style="display:none">Elevation of Mount Visagno, Switzerland</span>
-              <span data-lang="ro" style="display:none">Altitudinea vârfului Visagno, Elveția</span>
+              <span data-lang="zh">维萨尼奥山海拔</span>
+              <span data-lang="en" style="display:none">Mount Visagno elevation</span>
+              <span data-lang="ro" style="display:none">Altitudinea Visagno</span>
             </div>
           </div>
         </div>

@@ -330,10 +330,20 @@ code {
 
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(32px, 4.4vw, 50px);
-  line-height: 1.25;
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.28;
   letter-spacing: -0.03em;
   font-weight: 800;
+}
+
+.hero h1 .hero-line {
+  display: block;
+}
+
+@media (min-width: 961px) {
+  .hero h1 .hero-line {
+    white-space: nowrap;
+  }
 }
 
 .hero .lead {
