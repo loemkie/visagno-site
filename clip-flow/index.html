@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visagno Clip &amp; Flow — 网页信息提取、Excel 拖入与 AI 自动填表 | Visagno</title>
+  <meta name="description" content="Visagno Clip &amp; Flow 是二合一 Chrome 侧边栏效率扩展：Clip 一键提取网页结构化信息，Flow 支持直接拖入 Excel 0 Token 批量填表，并可按需接入 DeepSeek、通义千问、豆包、Gemini 等自有模型。" />
+  <link rel="canonical" href="https://visagno.com/clip-flow/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://visagno.com/clip-flow/" />
+  <link rel="alternate" hreflang="en" href="https://visagno.com/en/clip-flow/" />
+  <link rel="alternate" hreflang="x-default" href="https://visagno.com/clip-flow/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:site_name" content="Visagno" />
+  <meta property="og:title" content="Visagno Clip &amp; Flow — 从网页信息获取，到重复填表自动化" />
+  <meta property="og:description" content="Clip 提取网页结构化数据，Flow 拖入 Excel 0 Token 秒填网页表单，支持 BYOK 多模型本地直连。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/clip-flow/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Visagno Clip & Flow",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://visagno.com/clip-flow/",
+        "description": "二合一 Chrome 侧边栏效率扩展：Clip 负责网页结构化提取与对比，Flow 负责拖入 Excel 0 Token 本地规则填表与多模型 AI 复杂问答补全。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Visagno",
+          "url": "https://visagno.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "不配置 AI API Key 能用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。Flow 的 Excel (.xlsx / .csv) 拖入解析、多行连续填表、资料库企业档案与 0 Token 本地规则匹配均在浏览器本地离线运行，无需配置任何 API Key。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Visagno Clip & Flow 会把我的 Excel 或 API Key 上传到 Visagno 服务器吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。Visagno 没有任何后端服务器。Excel 文件、资料库和 API Key 全部保存在你本机浏览器中；仅当你主动点击 AI 提取或 AI 补全时，浏览器才会直连你自行配置的模型接口。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "目前收费吗？如何安装？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "目前所有功能免费开放体验。Chrome 网上应用店上架筹备中，可关注 GitHub 获取最新安装包与上架动态。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/style.css?v=20261231" />
+  <script src="../assets/app.js?v=20261231" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">
+          <span data-lang="zh">首页</span>
+          <span data-lang="en" style="display:none">Home</span>
+          <span data-lang="ro" style="display:none">Acasă</span>
+        </a>
+        <a href="../pagerecall/">PageRecall</a>
+        <a class="active" href="../clip-flow/">Clip &amp; Flow</a>
+        <a href="../about/">
+          <span data-lang="zh">关于</span>
+          <span data-lang="en" style="display:none">About</span>
+          <span data-lang="ro" style="display:none">Despre</span>
+        </a>
+        <a href="../clip-flow/privacy/">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en" style="display:none">Privacy</span>
+          <span data-lang="ro" style="display:none">Confidențialitate</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pill pill-indigo pill-mono">Visagno v1.1.0</span>
+              <span class="pill pill-teal pill-mono">0-Token Excel · BYOK Multi-Model</span>
+            </div>
+            <h1>
+              <span data-lang="zh"><span class="hero-line">从网页信息获取</span><span class="hero-line">到重复填表自动化</span></span>
+              <span data-lang="en" style="display:none"><span class="hero-line">From Web Information</span><span class="hero-line">to Workflow Automation</span></span>
+              <span data-lang="ro" style="display:none"><span class="hero-line">De la informații web</span><span class="hero-line">la automatizare rapidă</span></span>
+            </h1>
+            <p class="lead">
+              <span data-lang="zh">一个轻量 Chrome 侧边栏，融合 <strong>Clip</strong>（网页结构化提取与多页对比）与 <strong>Flow</strong>（拖入 Excel 0 Token 连续填表 + AI 复杂问答补全）。零中转服务器、无需账号，自带常用模型 Key 即开即用。</span>
+              <span data-lang="en" style="display:none">One clean Chrome side panel combining <strong>Clip</strong> (structured web extraction &amp; comparison) and <strong>Flow</strong> (drag-and-drop Excel 0-Token form filling + optional BYOK AI drafting). Zero relay servers, no accounts required.</span>
+              <span data-lang="ro" style="display:none">O singură extensie Chrome cu <strong>Clip</strong> (extragere structurată din pagini web) și <strong>Flow</strong> (completare automată din Excel cu 0 Token + AI opțional BYOK).</span>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">
+                <span data-lang="zh">免费体验（上架筹备中）</span>
+                <span data-lang="en" style="display:none">Free Early Access</span>
+                <span data-lang="ro" style="display:none">Acces gratuit</span>
+              </a>
+              <a class="btn btn-secondary" href="#playground">
+                <span data-lang="zh">在线交互演示 ↓</span>
+                <span data-lang="en" style="display:none">Try Live Demo ↓</span>
+                <span data-lang="ro" style="display:none">Demo interactiv ↓</span>
+              </a>
+              <a class="btn btn-ghost" href="../clip-flow/privacy/">
+                <span data-lang="zh">隐私与数据流向</span>
+                <span data-lang="en" style="display:none">Privacy &amp; Data Flow</span>
+                <span data-lang="ro" style="display:none">Confidențialitate</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="cf-screenshot-frame">
+            <div class="cf-screenshot-bar">
+              <span class="demo-dots"><i></i><i></i><i></i></span>
+              <span>Chrome Side Panel · Alt+Shift+V</span>
+              <span class="pill pill-emerald pill-mono" style="padding:2px 7px;font-size:10px;">REAL UI</span>
+            </div>
+            <div class="cf-screenshot-body">
+              <img src="../assets/visagno-extension-preview.png" alt="Visagno Chrome extension side panel showing Clip and Flow mode switcher and structured templates" />
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-bar">
+          <div class="metric-cell">
+            <div class="metric-value">0 Token</div>
+            <div class="metric-label">
+              <span data-lang="zh">Excel 拖入与常规字段匹配</span>
+              <span data-lang="en" style="display:none">Excel drop &amp; rule matching</span>
+              <span data-lang="ro" style="display:none">Potrivire locală Excel</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">1 → N</div>
+            <div class="metric-label">
+              <span data-lang="zh">多行表格连续逐条填表</span>
+              <span data-lang="en" style="display:none">Multi-row batch form filling</span>
+              <span data-lang="ro" style="display:none">Completare multiplă pe rânduri</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">BYOK</div>
+            <div class="metric-label">
+              <span data-lang="zh">直连自有模型，无中间加价</span>
+              <span data-lang="en" style="display:none">Direct to your own model key</span>
+              <span data-lang="ro" style="display:none">Cheie API proprie directă</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">0 Server</div>
+            <div class="metric-label">
+              <span data-lang="zh">无 Visagno 云端中转存储</span>
+              <span data-lang="en" style="display:none">No Visagno backend servers</span>
+              <span data-lang="ro" style="display:none">Fără servere intermediare</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Interactive Live Playground -->
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Interactive Preview</span>
+            <h2>
+              <span data-lang="zh">亲自点一下：体验 Clip → Flow 完整链路</span>
+              <span data-lang="en" style="display:none">Try It Live: Clip → Flow Workflow</span>
+              <span data-lang="ro" style="display:none">Testează live fluxul Clip → Flow</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">切换右上角 Clip / Flow 标签，或在 Flow 中点击「下一条」切换 Excel 行并一键填充表单。</span>
+              <span data-lang="en" style="display:none">Toggle Clip &amp; Flow modes, step through Excel rows, and watch 0-Token rule matching populate the form instantly.</span>
+              <span data-lang="ro" style="display:none">Comută între Clip și Flow, schimbă rândurile Excel și completează formularul instant.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="featured-shell">
+          <div>
+            <span class="pill pill-teal pill-mono">ONE EXTENSION · TWO MODULES</span>
+            <h3>
+              <span data-lang="zh">告别 10 个标签页与 Excel 间的反复复制粘贴</span>
+              <span data-lang="en" style="display:none">Stop copy-pasting between 10 tabs and Excel</span>
+              <span data-lang="ro" style="display:none">Gata cu copy-paste între 10 file și Excel</span>
+            </h3>
+            <p>
+              <span data-lang="zh">日常做供应商入驻、招投标报名、客户录入或 CRM 建档时，资料通常散落在网页和 Excel 表里。Visagno 把<strong>获取</strong>与<strong>填写</strong>整合在同一个侧边栏中，共享同一份本地资料库。</span>
+              <span data-lang="en" style="display:none">Whether onboarding vendors, registering tenders, or entering CRM leads, your data lives in webpages and spreadsheets. Visagno unifies capture and autofill inside one side panel with a shared local Vault.</span>
+              <span data-lang="ro" style="display:none">Visagno unește extragerea din pagini și completarea formularelor din Excel într-o singură bară laterală cu arhivă locală comună.</span>
+            </p>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh"><strong>Clip（提取与对比）</strong>：内置企业/报价/招投标/JD 模板，支持原文溯源高亮、多页并排对比与 CSV/Markdown 导出</span>
+                <span data-lang="en" style="display:none"><strong>Clip (Capture)</strong>: Built-in templates for Company, Quote, Tender &amp; JD with source highlighting, side-by-side compare, and CSV/Markdown export</span>
+                <span data-lang="ro" style="display:none"><strong>Clip</strong>: Șabloane structurate, evidențiere sursă, comparare pagini și export CSV/Markdown</span>
+              </li>
+              <li>
+                <span data-lang="zh"><strong>Flow（Excel 拖入与填表）</strong>：直接拖入 .xlsx / .csv，自动识别横向多行表与两列档案表，支持「上一条 / 下一条」连续填表与一键撤销</span>
+                <span data-lang="en" style="display:none"><strong>Flow (Automate)</strong>: Drag-and-drop .xlsx / .csv files, auto-detect horizontal tables &amp; 2-column profiles, step row-by-row with 1-click Undo</span>
+                <span data-lang="ro" style="display:none"><strong>Flow</strong>: Import drag-and-drop .xlsx / .csv, completare pas cu pas și anulare cu un clic</span>
+              </li>
+              <li>
+                <span data-lang="zh"><strong>Clip → Flow 一键联动</strong>：网页刚提取完的公司信息，点一下「存库并用 Flow 填表」，自动切页扫描并填入目标表单</span>
+                <span data-lang="en" style="display:none"><strong>1-Click Handoff</strong>: Send any Clip extraction straight to Flow—auto-saved to Vault and matched to the active form</span>
+                <span data-lang="ro" style="display:none"><strong>Transfer cu un clic</strong>: Trimite datele extrase cu Clip direct în Flow</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Playground Widget -->
+          <div class="demo-window" data-cf-demo aria-label="Interactive Visagno Clip and Flow demo">
+            <div class="demo-topbar">
+              <div class="cf-demo-tabs" role="tablist">
+                <button type="button" class="cf-demo-tab" data-cf-mode="clip">✦ Clip</button>
+                <button type="button" class="cf-demo-tab active" data-cf-mode="flow">⚡ Flow</button>
+              </div>
+              <span class="pill pill-emerald pill-mono" data-cf-status style="padding:2px 8px;font-size:10.5px;">0 TOKEN · LOCAL</span>
+            </div>
+
+            <div class="demo-body">
+              <!-- Flow Pane -->
+              <div class="cf-pane" data-cf-pane="flow">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">📊 <span data-cf-row-label>1/3 · ABC Technology Pte. Ltd.</span></span>
+                  <div class="cf-row-nav">
+                    <button type="button" class="cf-mini-btn" data-cf-prev>←</button>
+                    <button type="button" class="cf-mini-btn" data-cf-next>
+                      <span data-lang="zh">下一条 →</span>
+                      <span data-lang="en" style="display:none">Next →</span>
+                      <span data-lang="ro" style="display:none">Următor →</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-flow-field="company">
+                    <div class="cf-field-label"><span>company_name</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="contact">
+                    <div class="cf-field-label"><span>contact_person</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="email">
+                    <div class="cf-field-label"><span>work_email</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="phone">
+                    <div class="cf-field-label"><span>phone_number</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">+65 6123 4567</div>
+                  </div>
+                </div>
+
+                <button type="button" class="cf-action-btn flow-btn" data-cf-fill>
+                  <span data-lang="zh">⚡ 智能匹配并填表 · 0 Token（点击切换填充/清空）</span>
+                  <span data-lang="en" style="display:none">⚡ Smart Match &amp; Fill · 0 Token (Click to toggle)</span>
+                  <span data-lang="ro" style="display:none">⚡ Potrivire inteligentă · 0 Token</span>
+                </button>
+              </div>
+
+              <!-- Clip Pane -->
+              <div class="cf-pane" data-cf-pane="clip" style="display:none;">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">🌐 abctech.sg/about-us</span>
+                  <span class="pill pill-indigo pill-mono" style="padding:2px 7px;font-size:10px;">Company &amp; Contact</span>
+                </div>
+
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-clip-field="company">
+                    <div class="cf-field-label"><span>企业名称</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="contact">
+                    <div class="cf-field-label"><span>联系人</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="email">
+                    <div class="cf-field-label"><span>联系邮箱</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="phone">
+                    <div class="cf-field-label"><span>联系电话</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">+65 6123 4567</div>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="cf-action-btn clip-btn" data-cf-clip-run>
+                    <span data-lang="zh">✦ 提取当前页</span>
+                    <span data-lang="en" style="display:none">✦ Extract Page</span>
+                    <span data-lang="ro" style="display:none">✦ Extrage</span>
+                  </button>
+                  <button type="button" class="cf-action-btn flow-btn" data-cf-send-flow>
+                    <span data-lang="zh">存库并用 Flow 填表 →</span>
+                    <span data-lang="en" style="display:none">Save &amp; Fill in Flow →</span>
+                    <span data-lang="ro" style="display:none">Trimite în Flow →</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 3-Step Workflow -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / How It Works</span>
+            <h2>
+              <span data-lang="zh">三步跑通浏览器工作流</span>
+              <span data-lang="en" style="display:none">Three Steps from Source to Filled Form</span>
+              <span data-lang="ro" style="display:none">Trei pași simpli</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="cf-steps">
+          <div class="cf-step-card">
+            <span class="cf-step-num">STEP 01 · CAPTURE OR DROP</span>
+            <h3>
+              <span data-lang="zh">拖入 Excel，或用 Clip 抓取网页</span>
+              <span data-lang="en" style="display:none">Drop Excel or Clip a Webpage</span>
+              <span data-lang="ro" style="display:none">Trage Excel sau extrage pagina</span>
+            </h3>
+            <p>
+              <span data-lang="zh">将 .xlsx / .csv 表格直接拖进侧边栏（自动兼容中文 GBK/UTF-8），或在资料库新建常用企业档案，或用 Clip 一键提取目标网页。</span>
+              <span data-lang="en" style="display:none">Drag an .xlsx or .csv file straight into the side panel, create a reusable company profile in Vault, or capture structured fields from any webpage.</span>
+              <span data-lang="ro" style="display:none">Trage un fișier .xlsx/.csv în bara laterală sau extrage câmpurile din orice pagină web.</span>
+            </p>
+          </div>
+
+          <div class="cf-step-card">
+            <span class="cf-step-num">STEP 02 · 0-TOKEN MATCH</span>
+            <h3>
+              <span data-lang="zh">本地规则毫秒匹配，复杂题可选 AI</span>
+              <span data-lang="en" style="display:none">0-Token Rule Match, Optional AI Boost</span>
+              <span data-lang="ro" style="display:none">Potrivire 0-Token + AI opțional</span>
+            </h3>
+            <p>
+              <span data-lang="zh">切页自动扫描表单，先由本地中英文规则引擎 0 Token 匹配公司、联系人、税号、邮箱、电话；遇到开放式长问答时，再按需调用自有大模型补全。</span>
+              <span data-lang="en" style="display:none">Forms auto-scan as you switch tabs. Our local bilingual rule engine maps standard fields at 0-Token cost; use optional BYOK AI only for open-ended questions.</span>
+              <span data-lang="ro" style="display:none">Formularele sunt scanate automat; regulile locale completează câmpurile standard fără costuri AI.</span>
+            </p>
+          </div>
+
+          <div class="cf-step-card">
+            <span class="cf-step-num">STEP 03 · FILL &amp; REUSE</span>
+            <h3>
+              <span data-lang="zh">审核后一键填充，保存为站内流程</span>
+              <span data-lang="en" style="display:none">Review, Fill &amp; Save Site Workflows</span>
+              <span data-lang="ro" style="display:none">Verifică, completează și salvează</span>
+            </h3>
+            <p>
+              <span data-lang="zh">每个待填值都可视化预览、随时改字或撤销；高频使用的政府/采购/CRM 表单可保存为 Workflow，下次打开同一网站一键复用。</span>
+              <span data-lang="en" style="display:none">Preview and edit every value before filling, undo anytime, and save repeating site mappings as reusable workflows for next time.</span>
+              <span data-lang="ro" style="display:none">Verifică fiecare câmp înainte de completare și salvează regulile pentru reutilizare rapidă.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 BYOK & Privacy Architecture -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / BYOK &amp; Local-First Trust</span>
+            <h2>
+              <span data-lang="zh">自带模型 Key，零中转服务器</span>
+              <span data-lang="en" style="display:none">Bring Your Own Key. Zero Relay Servers.</span>
+              <span data-lang="ro" style="display:none">Cheie proprie. Zero servere intermediare.</span>
+            </h2>
+            <p class="section-desc">
+              <span data-lang="zh">延续 Visagno 的纯本地数据主权理念：常规填表完全离线，AI 调用由浏览器直连你选择的模型服务商。</span>
+              <span data-lang="en" style="display:none">Built on Visagno's data sovereignty standard: rule matching runs 100% offline, and optional AI requests go directly from Chrome to your chosen provider.</span>
+              <span data-lang="ro" style="display:none">Datele rămân local, iar cererile AI opționale merg direct din browser către furnizorul ales de tine.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="pill pill-indigo pill-mono">MULTI-PROVIDER BYOK</span>
+              <span class="card-num">AI</span>
+            </div>
+            <h3>
+              <span data-lang="zh">自由切换主流大模型，无平台抽成</span>
+              <span data-lang="en" style="display:none">Switch Freely Across Leading Models</span>
+              <span data-lang="ro" style="display:none">Compatibil cu modelele de top</span>
+            </h3>
+            <p>
+              <span data-lang="zh">支持多模型配置与按任务路由，API Key 仅保存在本机 <code>chrome.storage.local</code>，不经过任何第三方代理。</span>
+              <span data-lang="en" style="display:none">Configure multiple providers and per-task routing. Your API keys stay strictly inside local <code>chrome.storage.local</code>.</span>
+              <span data-lang="ro" style="display:none">Cheile API rămân strict în stocarea locală a browserului.</span>
+            </p>
+            <div class="cf-provider-row">
+              <span class="cf-provider-chip">DeepSeek</span>
+              <span class="cf-provider-chip">通义千问 Qwen</span>
+              <span class="cf-provider-chip">豆包 Doubao</span>
+              <span class="cf-provider-chip">Gemini</span>
+              <span class="cf-provider-chip">OpenAI</span>
+              <span class="cf-provider-chip">智谱 GLM / Kimi</span>
+              <span class="cf-provider-chip">Custom OpenAI API</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="pill pill-emerald pill-mono">TRANSPARENT PERMISSIONS</span>
+              <span class="card-num">MV3</span>
+            </div>
+            <h3>
+              <span data-lang="zh">权限透明，绝不暗中提交表单</span>
+              <span data-lang="en" style="display:none">Human-in-the-Loop &amp; Minimal Permissions</span>
+              <span data-lang="ro" style="display:none">Control uman și permisiuni minime</span>
+            </h3>
+            <ul class="check-list" style="margin-bottom:0;">
+              <li>
+                <span data-lang="zh">只在你点击执行时才写入字段，绝不自动点击页面「提交」按钮</span>
+                <span data-lang="en" style="display:none">Never auto-submits forms—only fills fields after your explicit click</span>
+                <span data-lang="ro" style="display:none">Nu trimite niciodată formulare automat</span>
+              </li>
+              <li>
+                <span data-lang="zh">Excel 解析完全在浏览器内存完成，文件永不上传到云端</span>
+                <span data-lang="en" style="display:none">Excel files are parsed strictly in-browser; zero file uploads</span>
+                <span data-lang="ro" style="display:none">Fișierele Excel sunt procesate exclusiv în browser</span>
+              </li>
+              <li>
+                <span data-lang="zh">支持中 / 英界面一键切换，内置快捷键 <code>Alt+Shift+V</code></span>
+                <span data-lang="en" style="display:none">Instant Chinese / English UI switch &amp; <code>Alt+Shift+V</code> shortcut</span>
+                <span data-lang="ro" style="display:none">Comutare instantă EN/ZH și scurtătură <code>Alt+Shift+V</code></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Install & FAQ -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / Early Access &amp; FAQ</span>
+            <h2>
+              <span data-lang="zh">获取方式与常见问题</span>
+              <span data-lang="en" style="display:none">Early Access &amp; FAQ</span>
+              <span data-lang="ro" style="display:none">Acces &amp; Întrebări frecvente</span>
+            </h2>
+          </div>
+        </div>
+
+        <article class="card" style="margin-bottom:20px;">
+          <div class="card-top">
+            <span class="pill pill-teal pill-mono">FREE EARLY ACCESS · v1.1.0</span>
+            <span class="card-num">CHROME</span>
+          </div>
+          <h3>
+            <span data-lang="zh">当前免费开放体验，Chrome 网上应用店上架筹备中</span>
+            <span data-lang="en" style="display:none">Free Early Access — Chrome Web Store Listing Coming Soon</span>
+            <span data-lang="ro" style="display:none">Acces gratuit — în pregătire pentru Chrome Web Store</span>
+          </h3>
+          <p>
+            <span data-lang="zh">Visagno Clip &amp; Flow v1.1.0 当前所有功能免费开放。你可以通过 GitHub 关注发布动态，或通过邮件联系获取早期测试包。</span>
+            <span data-lang="en" style="display:none">All features of Visagno Clip &amp; Flow v1.1.0 are currently free during early access. Follow GitHub for release updates or reach out by email for early builds.</span>
+            <span data-lang="ro" style="display:none">Toate funcțiile v1.1.0 sunt gratuite în faza de acces timpuriu.</span>
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <a class="btn btn-primary" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">
+              <span data-lang="zh">关注 GitHub 发布动态 ↗</span>
+              <span data-lang="en" style="display:none">Follow Updates on GitHub ↗</span>
+              <span data-lang="ro" style="display:none">Urmărește pe GitHub ↗</span>
+            </a>
+            <a class="btn btn-secondary" href="../support/">
+              <span data-lang="zh">联系获取体验包</span>
+              <span data-lang="en" style="display:none">Request Early Access</span>
+              <span data-lang="ro" style="display:none">Contact</span>
+            </a>
+          </div>
+        </article>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-lang="zh">不配置 AI API Key 能直接用吗？</span>
+              <span data-lang="en" style="display:none">Can I use it without configuring an AI API key?</span>
+              <span data-lang="ro" style="display:none">Pot folosi extensia fără o cheie API?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">完全可以。拖入 Excel / CSV 表格、新建企业档案、多行连续填表以及 0 Token 本地规则匹配均在浏览器本机离线运行，无需配置任何 Key。</span>
+              <span data-lang="en" style="display:none">Yes. Dragging in Excel/CSV files, creating Vault profiles, multi-row filling, and 0-Token local rule matching all work completely offline without any API key.</span>
+              <span data-lang="ro" style="display:none">Da. Importul Excel/CSV și completarea cu reguli locale funcționează complet offline, fără cheie API.</span>
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">支持哪些类型的 Excel 表格？</span>
+              <span data-lang="en" style="display:none">What Excel layouts are supported?</span>
+              <span data-lang="ro" style="display:none">Ce formate Excel sunt suportate?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">支持标准 .xlsx、.csv 与 .tsv 文件。自动识别「横向多行名单表」（第一行为表头，后续每行一条记录，支持上一条/下一条连续填表）与「两列竖向企业档案表」（左列字段名、右列内容），并自动兼容中文 GBK 与 UTF-8 编码。</span>
+              <span data-lang="en" style="display:none">Supports .xlsx, .csv, and .tsv files. Automatically detects horizontal multi-row tables (with Previous/Next row stepping) as well as 2-column vertical profile sheets, with UTF-8 and GBK encoding support.</span>
+              <span data-lang="ro" style="display:none">Suportă .xlsx, .csv și .tsv, atât tabele orizontale cu mai multe rânduri, cât și fișe verticale pe două coloane.</span>
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">我的企业和客户资料安全吗？</span>
+              <span data-lang="en" style="display:none">Is my company and client data private?</span>
+              <span data-lang="ro" style="display:none">Datele mele rămân confidențiale?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">Visagno 不设任何后端服务器。你的 Excel、资料库档案、工作流规则和 API Key 都只保存在本机浏览器里；仅当你主动点击 AI 提取或 AI 补全时，请求才会由浏览器直连你选定的模型官方接口。</span>
+              <span data-lang="en" style="display:none">Visagno runs zero backend servers. Your spreadsheets, Vault profiles, workflows, and API keys stay in your browser; only explicit AI actions connect directly to your chosen model provider.</span>
+              <span data-lang="ro" style="display:none">Visagno nu are servere proprii. Toate datele rămân în browserul tău.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="../pagerecall/">PageRecall</a>
+        <a href="../clip-flow/">Clip &amp; Flow</a>
+        <a href="../about/">关于</a>
+        <a href="../clip-flow/privacy/">隐私政策</a>
+        <a href="../support/">支持</a>
+        <a href="../en/clip-flow/">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

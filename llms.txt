@@ -23,6 +23,8 @@ Visagno (visagno.com) is named after Mount Visagno / Pizzo di Claro, a 2,727 m p
 - [Home](https://visagno.com/): studio overview, PageRecall summary, engineering principles
 - [About](https://visagno.com/about/): who Visagno is and what it does not do
 - [PageRecall](https://visagno.com/pagerecall/): product features, permissions, FAQ
+- [Visagno Clip & Flow](https://visagno.com/clip-flow/): structured webpage extraction, drag-and-drop Excel 0-Token form filling, optional BYOK AI
+- [English Clip & Flow](https://visagno.com/en/clip-flow/): English landing page for Visagno Clip & Flow
 - [Privacy](https://visagno.com/pagerecall/privacy/): PageRecall privacy policy
 - [Support](https://visagno.com/support/): contact and support
 - [English home](https://visagno.com/en/): English studio overview

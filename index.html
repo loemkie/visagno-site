@@ -79,8 +79,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./assets/style.css?v=20261230" />
-  <script src="./assets/app.js?v=20261230b" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=20261231" />
+  <script src="./assets/app.js?v=20261231" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -98,6 +98,7 @@
           <span data-lang="ro" style="display:none">Acasă</span>
         </a>
         <a href="./pagerecall/">PageRecall</a>
+        <a href="./clip-flow/">Clip &amp; Flow</a>
         <a href="./about/">
           <span data-lang="zh">关于</span>
           <span data-lang="en" style="display:none">About</span>
@@ -148,12 +149,17 @@
               <span data-lang="ro" style="display:none">Visagno este un studio independent care construiește extensii de browser fără servere. Fără conturi, fără telemetrie și fără reclame — totul rulează strict local.</span>
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="./pagerecall/">
+              <a class="btn btn-primary" href="./clip-flow/">
+                <span data-lang="zh">体验 Clip &amp; Flow v1.1</span>
+                <span data-lang="en" style="display:none">Explore Clip &amp; Flow v1.1</span>
+                <span data-lang="ro" style="display:none">Explorează Clip &amp; Flow</span>
+              </a>
+              <a class="btn btn-secondary" href="./pagerecall/">
                 <span data-lang="zh">探索 PageRecall v1.1</span>
                 <span data-lang="en" style="display:none">Explore PageRecall v1.1</span>
                 <span data-lang="ro" style="display:none">Explorează PageRecall v1.1</span>
               </a>
-              <a class="btn btn-secondary" href="#origin">
+              <a class="btn btn-ghost" href="#origin">
                 <span data-lang="zh">为什么叫 Visagno？</span>
                 <span data-lang="en" style="display:none">Why Visagno?</span>
                 <span data-lang="ro" style="display:none">De ce Visagno?</span>
@@ -324,6 +330,132 @@
             </div>
           </div>
         </div>
+        <!-- Flagship 02: Visagno Clip & Flow -->
+        <div class="featured-shell" style="margin-top:28px;">
+          <div>
+            <span class="pill pill-teal pill-mono">v1.1.0 · Chrome Side Panel · 0-Token Excel + BYOK</span>
+            <h3>
+              <span data-lang="zh">Visagno Clip &amp; Flow — 网页提取、Excel 拖入与 AI 自动填表</span>
+              <span data-lang="en" style="display:none">Visagno Clip &amp; Flow — Web Extraction &amp; Excel-to-Form Autofill</span>
+              <span data-lang="ro" style="display:none">Visagno Clip &amp; Flow — Extragere web și completare din Excel</span>
+            </h3>
+            <p>
+              <span data-lang="zh">一个侧边栏打通「信息获取」与「重复填表」：<strong>Clip</strong> 一键提取网页结构化信息并支持多页对比，<strong>Flow</strong> 支持直接拖入 <code>.xlsx / .csv</code> 0 Token 连续填表，复杂开放问答可按需直连 DeepSeek、通义千问、豆包、Gemini 等自有模型。</span>
+              <span data-lang="en" style="display:none">One side panel unifying capture and autofill: <strong>Clip</strong> extracts structured webpage fields with multi-page compare, while <strong>Flow</strong> lets you drop <code>.xlsx / .csv</code> spreadsheets to autofill web forms at 0-Token cost—with optional direct BYOK AI for open-ended questions.</span>
+              <span data-lang="ro" style="display:none">O singură bară laterală: <strong>Clip</strong> extrage date structurate, iar <strong>Flow</strong> completează formulare din <code>.xlsx / .csv</code> cu 0 Token și AI opțional BYOK.</span>
+            </p>
+            <ul class="check-list">
+              <li>
+                <span data-lang="zh">拖入 Excel / CSV 纯本地解析，支持横向多行连续切换（「上一条 / 下一条」）</span>
+                <span data-lang="en" style="display:none">Drop Excel / CSV locally with multi-row stepping (Previous / Next)</span>
+                <span data-lang="ro" style="display:none">Import local Excel / CSV cu navigare pe rânduri</span>
+              </li>
+              <li>
+                <span data-lang="zh">Clip 提取结果一键「存库并用 Flow 填表」，共享本地企业资料库</span>
+                <span data-lang="en" style="display:none">1-click Clip → Flow handoff backed by a shared local Vault</span>
+                <span data-lang="ro" style="display:none">Transfer cu un clic din Clip în Flow prin arhiva locală</span>
+              </li>
+              <li>
+                <span data-lang="zh">零 Visagno 中转服务器，当前早鸟阶段全部功能免费开放</span>
+                <span data-lang="en" style="display:none">Zero Visagno relay servers; all features free during early access</span>
+                <span data-lang="ro" style="display:none">Zero servere intermediare; gratuit în faza timpurie</span>
+              </li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="./clip-flow/">
+                <span data-lang="zh">查看 Clip &amp; Flow 详情 →</span>
+                <span data-lang="en" style="display:none">Explore Clip &amp; Flow →</span>
+                <span data-lang="ro" style="display:none">Detalii Clip &amp; Flow →</span>
+              </a>
+              <a class="btn btn-secondary" href="./clip-flow/#playground">
+                <span data-lang="zh">完整演示</span>
+                <span data-lang="en" style="display:none">Full Demo</span>
+                <span data-lang="ro" style="display:none">Demo</span>
+              </a>
+              <a class="btn btn-ghost" href="./clip-flow/privacy/">
+                <span data-lang="zh">隐私政策</span>
+                <span data-lang="en" style="display:none">Privacy</span>
+                <span data-lang="ro" style="display:none">Confidențialitate</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-window" data-cf-demo aria-label="Interactive Visagno Clip and Flow preview">
+            <div class="demo-topbar">
+              <div class="cf-demo-tabs" role="tablist">
+                <button type="button" class="cf-demo-tab" data-cf-mode="clip">✦ Clip</button>
+                <button type="button" class="cf-demo-tab active" data-cf-mode="flow">⚡ Flow</button>
+              </div>
+              <span class="pill pill-emerald pill-mono" data-cf-status style="padding:2px 8px;font-size:10.5px;">0 TOKEN · LOCAL</span>
+            </div>
+            <div class="demo-body">
+              <div class="cf-pane" data-cf-pane="flow">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">📊 <span data-cf-row-label>1/3 · ABC Technology Pte. Ltd.</span></span>
+                  <div class="cf-row-nav">
+                    <button type="button" class="cf-mini-btn" data-cf-prev>←</button>
+                    <button type="button" class="cf-mini-btn" data-cf-next>
+                      <span data-lang="zh">下一条 →</span>
+                      <span data-lang="en" style="display:none">Next →</span>
+                      <span data-lang="ro" style="display:none">Următor →</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-flow-field="company">
+                    <div class="cf-field-label"><span>company_name</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="contact">
+                    <div class="cf-field-label"><span>contact_person</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="email">
+                    <div class="cf-field-label"><span>work_email</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="phone">
+                    <div class="cf-field-label"><span>phone_number</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">+65 6123 4567</div>
+                  </div>
+                </div>
+                <button type="button" class="cf-action-btn flow-btn" data-cf-fill>
+                  <span data-lang="zh">⚡ 智能匹配并填表 · 0 Token（点此切换）</span>
+                  <span data-lang="en" style="display:none">⚡ Smart Match &amp; Fill · 0 Token</span>
+                  <span data-lang="ro" style="display:none">⚡ Potrivire · 0 Token</span>
+                </button>
+              </div>
+              <div class="cf-pane" data-cf-pane="clip" style="display:none;">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">🌐 abctech.sg/about-us</span>
+                  <span class="pill pill-indigo pill-mono" style="padding:2px 7px;font-size:10px;">Company &amp; Contact</span>
+                </div>
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-clip-field="company">
+                    <div class="cf-field-label"><span>企业名称</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="contact">
+                    <div class="cf-field-label"><span>联系人</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="email">
+                    <div class="cf-field-label"><span>联系邮箱</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="phone">
+                    <div class="cf-field-label"><span>联系电话</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="待提取">+65 6123 4567</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="cf-action-btn clip-btn" data-cf-clip-run>✦ Clip</button>
+                  <button type="button" class="cf-action-btn flow-btn" data-cf-send-flow>→ Flow</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -346,14 +478,14 @@
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Filter projects">
             <button type="button" class="filter-tab active" data-filter="all">
-              <span data-lang="zh">全部 (4)</span>
-              <span data-lang="en" style="display:none">All (4)</span>
-              <span data-lang="ro" style="display:none">Toate (4)</span>
+              <span data-lang="zh">全部 (5)</span>
+              <span data-lang="en" style="display:none">All (5)</span>
+              <span data-lang="ro" style="display:none">Toate (5)</span>
             </button>
             <button type="button" class="filter-tab" data-filter="shipped">
-              <span data-lang="zh">已就绪 (1)</span>
-              <span data-lang="en" style="display:none">Shipped (1)</span>
-              <span data-lang="ro" style="display:none">Disponibile (1)</span>
+              <span data-lang="zh">已就绪 (2)</span>
+              <span data-lang="en" style="display:none">Shipped (2)</span>
+              <span data-lang="ro" style="display:none">Disponibile (2)</span>
             </button>
             <button type="button" class="filter-tab" data-filter="roadmap">
               <span data-lang="zh">规划中 (3)</span>
@@ -385,9 +517,30 @@
             </div>
           </article>
 
+          <article class="card" data-status="shipped">
+            <div class="card-top">
+              <span class="pill pill-emerald pill-mono">SHIPPED · v1.1.0</span>
+              <span class="card-num">02</span>
+            </div>
+            <h3>Visagno Clip &amp; Flow</h3>
+            <p>
+              <span data-lang="zh">二合一浏览器侧边栏工作流助手：Clip 提取网页结构化信息与多页对比，Flow 支持拖入 Excel 0 Token 连续填表并按需直连 DeepSeek / 千问 / 豆包 / Gemini。</span>
+              <span data-lang="en" style="display:none">All-in-one side panel combining Clip (structured web extraction &amp; compare) and Flow (drag-and-drop Excel 0-Token form filling + optional BYOK AI).</span>
+              <span data-lang="ro" style="display:none">Extensie Chrome cu Clip (extragere structurată) și Flow (completare automată din Excel cu 0 Token și AI opțional BYOK).</span>
+            </p>
+            <div class="card-footer">
+              <span>Chrome MV3 · 0-Token + BYOK</span>
+              <a class="card-link" href="./clip-flow/">
+                <span data-lang="zh">产品详情 →</span>
+                <span data-lang="en" style="display:none">Explore →</span>
+                <span data-lang="ro" style="display:none">Detalii →</span>
+              </a>
+            </div>
+          </article>
+
           <article class="card" data-status="roadmap">
             <div class="card-top">
-              <span class="pill pill-muted pill-mono">ROADMAP · TRACK 02</span>
+              <span class="pill pill-muted pill-mono">ROADMAP · TRACK 03</span>
               <span class="card-num">02</span>
             </div>
             <h3>
@@ -689,6 +842,7 @@
       </div>
       <div class="footer-links">
         <a href="./pagerecall/">PageRecall</a>
+        <a href="./clip-flow/">Clip &amp; Flow</a>
         <a href="./about/">
           <span data-lang="zh">关于</span>
           <span data-lang="en" style="display:none">About</span>

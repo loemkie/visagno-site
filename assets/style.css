@@ -1028,3 +1028,316 @@ code {
     padding: 22px;
   }
 }
+
+
+/* ---------- Visagno Clip & Flow Showcase & Interactive Playground ---------- */
+:root {
+  --cf-indigo: #4f46e5;
+  --cf-indigo-soft: rgba(79, 70, 229, 0.11);
+  --cf-teal: #0f766e;
+  --cf-teal-soft: rgba(15, 118, 110, 0.11);
+}
+
+[data-theme="dark"] {
+  --cf-indigo: #818cf8;
+  --cf-indigo-soft: rgba(129, 140, 248, 0.16);
+  --cf-teal: #2dd4bf;
+  --cf-teal-soft: rgba(45, 212, 191, 0.15);
+}
+
+.pill-indigo {
+  background: var(--cf-indigo-soft);
+  color: var(--cf-indigo);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+.pill-teal {
+  background: var(--cf-teal-soft);
+  color: var(--cf-teal);
+  border-color: rgba(15, 118, 110, 0.25);
+}
+
+.featured-stack {
+  display: grid;
+  gap: 28px;
+}
+
+/* Interactive Clip & Flow Live Window */
+.cf-demo-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.cf-demo-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cf-demo-tab.active[data-cf-mode="clip"] {
+  background: var(--cf-indigo);
+  color: #ffffff;
+}
+
+.cf-demo-tab.active[data-cf-mode="flow"] {
+  background: var(--cf-teal);
+  color: #ffffff;
+}
+
+.cf-pane {
+  display: grid;
+  gap: 10px;
+}
+
+.cf-row-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 12.5px;
+}
+
+.cf-row-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cf-row-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cf-mini-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cf-mini-btn:hover {
+  border-color: var(--cf-teal);
+  color: var(--cf-teal);
+}
+
+.cf-action-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.cf-action-btn:hover {
+  opacity: 0.92;
+}
+
+.cf-action-btn:active {
+  transform: translateY(1px);
+}
+
+.cf-action-btn.clip-btn {
+  background: var(--cf-indigo);
+}
+
+.cf-action-btn.flow-btn {
+  background: var(--cf-teal);
+}
+
+.cf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cf-field {
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.cf-field.filled {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.cf-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.cf-field-check {
+  color: var(--emerald);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cf-field.filled .cf-field-check {
+  opacity: 1;
+}
+
+.cf-field-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-field-val.empty {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.cf-handoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Product Page Visual Showcase Frame */
+.cf-screenshot-frame {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.cf-screenshot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.cf-screenshot-body {
+  padding: 18px;
+  background: linear-gradient(135deg, var(--cf-indigo-soft), var(--cf-teal-soft));
+  display: flex;
+  justify-content: center;
+}
+
+.cf-screenshot-body img {
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  max-height: 360px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Bento & Workflow Steps */
+.cf-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cf-step-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cf-step-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cf-step-card h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.cf-step-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.cf-provider-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cf-provider-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 820px) {
+  .cf-steps {
+    grid-template-columns: 1fr;
+  }
+  .cf-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

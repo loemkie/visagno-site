@@ -100,6 +100,149 @@
     });
   }
 
+
+  /* ---------- Interactive Visagno Clip & Flow Live Playground ---------- */
+  function initClipFlowDemo() {
+    document.querySelectorAll('[data-cf-demo]').forEach((root) => {
+      const modeBtns = root.querySelectorAll('[data-cf-mode]');
+      const clipPane = root.querySelector('[data-cf-pane="clip"]');
+      const flowPane = root.querySelector('[data-cf-pane="flow"]');
+      const statusBadge = root.querySelector('[data-cf-status]');
+
+      const EXCEL_ROWS = [
+        {
+          label: '1/3 · ABC Technology Pte. Ltd.',
+          company: 'ABC Technology Pte. Ltd.',
+          contact: 'Ming Chen',
+          email: 'sales@abctech.sg',
+          phone: '+65 6123 4567'
+        },
+        {
+          label: '2/3 · Horizon Logistics GmbH',
+          company: 'Horizon Logistics GmbH',
+          contact: 'Lukas Weber',
+          email: 'procurement@horizon-log.de',
+          phone: '+49 40 8821 900'
+        },
+        {
+          label: '3/3 · Nordic Cloud Systems',
+          company: 'Nordic Cloud Systems',
+          contact: 'Astrid Lindqvist',
+          email: 'ops@nordiccloud.se',
+          phone: '+46 8 5012 3400'
+        }
+      ];
+
+      let rowIdx = 0;
+      let isFlowFilled = false;
+      let isClipExtracted = false;
+
+      function setMode(mode) {
+        modeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-cf-mode') === mode));
+        if (clipPane) clipPane.style.display = mode === 'clip' ? '' : 'none';
+        if (flowPane) flowPane.style.display = mode === 'flow' ? '' : 'none';
+        if (statusBadge) {
+          statusBadge.textContent = mode === 'flow' ? '0 TOKEN · LOCAL' : 'STRUCTURED · BYOK';
+        }
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.getAttribute('data-cf-mode') || 'flow'));
+      });
+
+      // Flow: Excel row switching + 0-Token form fill
+      const rowLabelEl = root.querySelector('[data-cf-row-label]');
+      const prevBtn = root.querySelector('[data-cf-prev]');
+      const nextBtn = root.querySelector('[data-cf-next]');
+      const fillBtn = root.querySelector('[data-cf-fill]');
+      const flowFields = root.querySelectorAll('[data-cf-flow-field]');
+
+      function renderFlowFields(filled) {
+        isFlowFilled = filled;
+        const row = EXCEL_ROWS[rowIdx];
+        if (rowLabelEl) rowLabelEl.textContent = row.label;
+        flowFields.forEach((box) => {
+          const key = box.getAttribute('data-cf-flow-field');
+          const valEl = box.querySelector('.cf-field-val');
+          if (filled && key && row[key]) {
+            box.classList.add('filled');
+            if (valEl) {
+              valEl.textContent = row[key];
+              valEl.classList.remove('empty');
+            }
+          } else {
+            box.classList.remove('filled');
+            if (valEl) {
+              valEl.textContent = valEl.getAttribute('data-placeholder') || '—';
+              valEl.classList.add('empty');
+            }
+          }
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          rowIdx = (rowIdx - 1 + EXCEL_ROWS.length) % EXCEL_ROWS.length;
+          renderFlowFields(true);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          rowIdx = (rowIdx + 1) % EXCEL_ROWS.length;
+          renderFlowFields(true);
+        });
+      }
+      if (fillBtn) {
+        fillBtn.addEventListener('click', () => {
+          renderFlowFields(!isFlowFilled);
+        });
+      }
+
+      // Clip: Extract webpage -> 1-click Send to Flow
+      const clipRunBtn = root.querySelector('[data-cf-clip-run]');
+      const sendToFlowBtn = root.querySelector('[data-cf-send-flow]');
+      const clipFields = root.querySelectorAll('[data-cf-clip-field]');
+
+      function renderClipFields(extracted) {
+        isClipExtracted = extracted;
+        const sample = EXCEL_ROWS[0];
+        clipFields.forEach((box) => {
+          const key = box.getAttribute('data-cf-clip-field');
+          const valEl = box.querySelector('.cf-field-val');
+          if (extracted && key && sample[key]) {
+            box.classList.add('filled');
+            if (valEl) {
+              valEl.textContent = sample[key];
+              valEl.classList.remove('empty');
+            }
+          } else {
+            box.classList.remove('filled');
+            if (valEl) {
+              valEl.textContent = valEl.getAttribute('data-placeholder') || '—';
+              valEl.classList.add('empty');
+            }
+          }
+        });
+      }
+
+      if (clipRunBtn) {
+        clipRunBtn.addEventListener('click', () => renderClipFields(!isClipExtracted));
+      }
+      if (sendToFlowBtn) {
+        sendToFlowBtn.addEventListener('click', () => {
+          rowIdx = 0;
+          setMode('flow');
+          renderFlowFields(true);
+        });
+      }
+
+      // Initialize default view (Flow mode ready to test)
+      setMode('flow');
+      renderFlowFields(true);
+      renderClipFields(true);
+    });
+  }
+
   /* ---------- Product Matrix Filter ---------- */
   function initMatrixFilter() {
     const tabs = document.querySelectorAll('.filter-tab');
@@ -152,6 +295,8 @@
           '/about/': '/en/about/',
           '/pagerecall/': '/en/pagerecall/',
           '/pagerecall/privacy/': '/en/pagerecall/privacy/',
+          '/clip-flow/': '/en/clip-flow/',
+          '/clip-flow/privacy/': '/en/clip-flow/privacy/',
           '/support/': '/en/support/'
         };
         const toChinese = {
@@ -159,6 +304,8 @@
           '/en/about/': '/about/',
           '/en/pagerecall/': '/pagerecall/',
           '/en/pagerecall/privacy/': '/pagerecall/privacy/',
+          '/en/clip-flow/': '/clip-flow/',
+          '/en/clip-flow/privacy/': '/clip-flow/privacy/',
           '/en/support/': '/support/'
         };
         const normalized = path.endsWith('/') || path === '/en' ? (path === '/en' ? '/en/' : path) : path + '/';
@@ -175,6 +322,7 @@
     }
 
     initDemoWorkspace();
+    initClipFlowDemo();
     initMatrixFilter();
   });
 })();

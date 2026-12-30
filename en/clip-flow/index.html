@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visagno Clip &amp; Flow — Web Data Extraction &amp; Excel-to-Form Automation | Visagno</title>
+  <meta name="description" content="One Chrome side panel combining Clip (structured web extraction &amp; compare) and Flow (drag-and-drop Excel 0-Token form filling + BYOK AI drafting). Zero relay servers, free early access." />
+  <link rel="canonical" href="https://visagno.com/en/clip-flow/" />
+  <link rel="alternate" hreflang="en" href="https://visagno.com/en/clip-flow/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://visagno.com/clip-flow/" />
+  <link rel="alternate" hreflang="x-default" href="https://visagno.com/clip-flow/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:site_name" content="Visagno" />
+  <meta property="og:title" content="Visagno Clip &amp; Flow — From Web Information to Workflow Automation" />
+  <meta property="og:description" content="Capture structured data from any webpage with Clip, or drop an Excel file into Flow to auto-fill web forms at 0-Token cost." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/en/clip-flow/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Visagno Clip & Flow",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://visagno.com/en/clip-flow/",
+        "description": "All-in-one Chrome side panel extension for structured webpage extraction (Clip) and 0-Token drag-and-drop Excel-to-form autofill with optional BYOK AI (Flow).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Visagno",
+          "url": "https://visagno.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use Visagno Flow without an AI API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drag-and-drop Excel (.xlsx / .csv) parsing, reusable Vault profiles, multi-row stepping, and 0-Token local rule matching run completely offline in Chrome with no API key required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Visagno upload my Excel files or API keys to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Visagno has zero backend servers. Spreadsheets, Vault records, and API keys stay strictly on your device. Only explicit AI actions connect directly from Chrome to your chosen provider."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../../assets/style.css?v=20261231" />
+  <script src="../../assets/app.js?v=20261231" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../pagerecall/">PageRecall</a>
+        <a class="active" href="../clip-flow/">Clip &amp; Flow</a>
+        <a href="../about/">About</a>
+        <a href="../clip-flow/privacy/">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en" selected>EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pill pill-indigo pill-mono">Visagno v1.1.0</span>
+              <span class="pill pill-teal pill-mono">0-Token Excel · BYOK Multi-Model</span>
+            </div>
+            <h1><span class="hero-line">From Web Information</span><span class="hero-line">to Workflow Automation</span></h1>
+            <p class="lead">One clean Chrome side panel combining <strong>Clip</strong> (structured web extraction &amp; side-by-side compare) and <strong>Flow</strong> (drag-and-drop Excel 0-Token form filling + optional BYOK AI drafting). Zero relay servers, no accounts required.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Free Early Access</a>
+              <a class="btn btn-secondary" href="#playground">Try Live Demo ↓</a>
+              <a class="btn btn-ghost" href="../clip-flow/privacy/">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div class="cf-screenshot-frame">
+            <div class="cf-screenshot-bar">
+              <span class="demo-dots"><i></i><i></i><i></i></span>
+              <span>Chrome Side Panel · Alt+Shift+V</span>
+              <span class="pill pill-emerald pill-mono" style="padding:2px 7px;font-size:10px;">REAL UI</span>
+            </div>
+            <div class="cf-screenshot-body">
+              <img src="../../assets/visagno-extension-preview.png" alt="Visagno Chrome extension side panel showing Clip and Flow switcher" />
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-bar">
+          <div class="metric-cell">
+            <div class="metric-value">0 Token</div>
+            <div class="metric-label">Local Excel drop &amp; rule matching</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">1 → N</div>
+            <div class="metric-label">Row-by-row batch form filling</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">BYOK</div>
+            <div class="metric-label">Direct to your own model key</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">0 Server</div>
+            <div class="metric-label">Zero Visagno cloud relays</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Interactive Preview</span>
+            <h2>Try the Clip → Flow Loop Right Here</h2>
+            <p class="section-desc">Switch between Clip and Flow, step through sample Excel rows, and test 0-Token form matching directly in your browser.</p>
+          </div>
+        </div>
+
+        <div class="featured-shell">
+          <div>
+            <span class="pill pill-teal pill-mono">ONE EXTENSION · TWO MODULES</span>
+            <h3>Stop Copy-Pasting Between 10 Tabs and Excel</h3>
+            <p>Whether you're onboarding vendors, filing tenders, or entering leads into a legacy web ERP/CRM, Visagno keeps capture and autofill in one side panel backed by a shared local Vault.</p>
+            <ul class="check-list">
+              <li><strong>Clip (Capture &amp; Extract)</strong>: Built-in schemas for Company, Quote, Tender &amp; JD with source quote highlighting, multi-page compare, and CSV/Markdown export.</li>
+              <li><strong>Flow (Excel Drop &amp; Autofill)</strong>: Drop .xlsx or .csv files straight into Chrome, step through rows with Previous/Next, and auto-fill forms with 1-click Undo.</li>
+              <li><strong>1-Click Clip → Flow Handoff</strong>: Save any extracted company page straight to Vault and jump to Flow with the active form pre-scanned.</li>
+            </ul>
+          </div>
+
+          <div class="demo-window" data-cf-demo aria-label="Interactive Visagno Clip and Flow demo">
+            <div class="demo-topbar">
+              <div class="cf-demo-tabs" role="tablist">
+                <button type="button" class="cf-demo-tab" data-cf-mode="clip">✦ Clip</button>
+                <button type="button" class="cf-demo-tab active" data-cf-mode="flow">⚡ Flow</button>
+              </div>
+              <span class="pill pill-emerald pill-mono" data-cf-status style="padding:2px 8px;font-size:10.5px;">0 TOKEN · LOCAL</span>
+            </div>
+            <div class="demo-body">
+              <div class="cf-pane" data-cf-pane="flow">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">📊 <span data-cf-row-label>1/3 · ABC Technology Pte. Ltd.</span></span>
+                  <div class="cf-row-nav">
+                    <button type="button" class="cf-mini-btn" data-cf-prev>←</button>
+                    <button type="button" class="cf-mini-btn" data-cf-next>Next →</button>
+                  </div>
+                </div>
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-flow-field="company">
+                    <div class="cf-field-label"><span>company_name</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="contact">
+                    <div class="cf-field-label"><span>contact_person</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="email">
+                    <div class="cf-field-label"><span>work_email</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-flow-field="phone">
+                    <div class="cf-field-label"><span>phone_number</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Empty input">+65 6123 4567</div>
+                  </div>
+                </div>
+                <button type="button" class="cf-action-btn flow-btn" data-cf-fill>⚡ Smart Match &amp; Fill · 0 Token (Click to toggle)</button>
+              </div>
+
+              <div class="cf-pane" data-cf-pane="clip" style="display:none;">
+                <div class="cf-row-bar">
+                  <span class="cf-row-badge">🌐 abctech.sg/about-us</span>
+                  <span class="pill pill-indigo pill-mono" style="padding:2px 7px;font-size:10px;">Company &amp; Contact</span>
+                </div>
+                <div class="cf-form-grid">
+                  <div class="cf-field" data-cf-clip-field="company">
+                    <div class="cf-field-label"><span>Company Name</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Not extracted">ABC Technology Pte. Ltd.</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="contact">
+                    <div class="cf-field-label"><span>Contact Person</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Not extracted">Ming Chen</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="email">
+                    <div class="cf-field-label"><span>Email</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Not extracted">sales@abctech.sg</div>
+                  </div>
+                  <div class="cf-field" data-cf-clip-field="phone">
+                    <div class="cf-field-label"><span>Phone</span><span class="cf-field-check">✓</span></div>
+                    <div class="cf-field-val" data-placeholder="Not extracted">+65 6123 4567</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="cf-action-btn clip-btn" data-cf-clip-run>✦ Extract Page</button>
+                  <button type="button" class="cf-action-btn flow-btn" data-cf-send-flow>Save &amp; Fill in Flow →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / BYOK &amp; Privacy</span>
+            <h2>Bring Your Own Model. Keep Full Data Sovereignty.</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Direct Multi-Model Support</h3>
+            <p>Connect directly to your own API key with zero platform markup. Standard Excel and rule-based form filling requires zero tokens and zero API keys.</p>
+            <div class="cf-provider-row">
+              <span class="cf-provider-chip">DeepSeek</span>
+              <span class="cf-provider-chip">Gemini</span>
+              <span class="cf-provider-chip">OpenAI</span>
+              <span class="cf-provider-chip">Qwen</span>
+              <span class="cf-provider-chip">Doubao</span>
+              <span class="cf-provider-chip">Custom OpenAI API</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Human-in-the-Loop Safety</h3>
+            <ul class="check-list" style="margin-bottom:0;">
+              <li>Never auto-submits forms—you review every field before filling</li>
+              <li>Spreadsheets are parsed 100% in-browser with zero file uploads</li>
+              <li>Save repeating portal mappings as 1-click site workflows</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / Early Access</span>
+            <h2>Free During Early Access</h2>
+          </div>
+        </div>
+        <article class="card">
+          <p>Visagno Clip &amp; Flow v1.1.0 is currently free while we prepare the Chrome Web Store release. Follow GitHub for updates or contact us to request the early access build.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <a class="btn btn-primary" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">Follow on GitHub ↗</a>
+            <a class="btn btn-secondary" href="../support/">Contact &amp; Early Access</a>
+            <a class="btn btn-ghost" href="../clip-flow/privacy/">Privacy Policy</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="../pagerecall/">PageRecall</a>
+        <a href="../clip-flow/">Clip &amp; Flow</a>
+        <a href="../about/">About</a>
+        <a href="../clip-flow/privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+        <a href="../../clip-flow/">中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
