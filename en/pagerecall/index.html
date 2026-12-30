@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageRecall — Local Full-Text History Search and Obsidian Export | Visagno</title>
+  <meta name="description" content="PageRecall is a free, 100% local Chrome extension for full-text history search, tag groups, and Markdown export to Obsidian. The Chrome Web Store listing is under review." />
+  <link rel="canonical" href="https://visagno.com/en/pagerecall/" />
+  <link rel="alternate" hreflang="en" href="https://visagno.com/en/pagerecall/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://visagno.com/pagerecall/" />
+  <link rel="alternate" hreflang="x-default" href="https://visagno.com/pagerecall/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:title" content="PageRecall — Local Full-Text History Search and Obsidian Export" />
+  <meta property="og:description" content="Local SQLite history search, tags, and Obsidian Markdown export. Zero network by design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/en/pagerecall/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PageRecall",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://visagno.com/en/pagerecall/",
+        "description": "A free, 100% local Chrome extension for full-text history search, tag groups, and Markdown export to Obsidian.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Visagno", "url": "https://visagno.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is my indexed text stored?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Only in the local Chrome OPFS SQLite database. PageRecall has no backend server and cannot see your data." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is PageRecall free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. PageRecall is free. The Chrome Web Store listing is still under review, so no public store URL is published yet." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export notes without Obsidian?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each result can copy Markdown or download a .md file for Notion, Logseq, or any Markdown editor." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://visagno.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "PageRecall", "item": "https://visagno.com/en/pagerecall/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../../assets/style.css?v=20261230" />
+  <script src="../../assets/app.js?v=20261230b" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a class="active" href="./">PageRecall</a>
+        <a href="../about/">About</a>
+        <a href="./privacy/">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en" selected>EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="hero-kicker">
+          <span class="pill pill-emerald pill-mono">PageRecall v1.1.0</span>
+          <span class="pill pill-muted pill-mono">Chrome MV3 · Zero Network</span>
+        </div>
+        <h1>PageRecall: local full-text history search, tags, and Obsidian export</h1>
+        <p class="lead">PageRecall keeps cleaned page text in your browser, searches it locally, and can write Markdown to a folder you choose. It is free. The Chrome Web Store listing is still under review.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#faq">Read the FAQ</a>
+          <a class="btn btn-secondary" href="https://github.com/loemkie/pagerecall" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="./privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2>Core capabilities</h2>
+        <div class="grid-2">
+          <article class="card"><h3>Local full-text index</h3><p>Pages viewed for about 3 seconds are cleaned and stored in local SQLite FTS5. Search from the workspace or type <code>pr</code> in the Chrome address bar.</p></article>
+          <article class="card"><h3>Tags and stars</h3><p>Pages can be grouped with tags. Starred or tagged items are kept and not auto-pruned.</p></article>
+          <article class="card"><h3>Obsidian and Markdown</h3><p>You can bind a local folder and write Markdown with YAML Frontmatter, or copy/download Markdown without Obsidian.</p></article>
+          <article class="card"><h3>Privacy by architecture</h3><p>Incognito tabs, password pages, and banking domains are skipped. URL tokens and tracking parameters are stripped. Outbound connections are blocked by CSP.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Where is my indexed text stored?</summary>
+            <p>Only in the local Chrome OPFS SQLite database. PageRecall has no backend server and cannot see your data.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is PageRecall free?</summary>
+            <p>Yes. PageRecall is free. The Chrome Web Store listing is still under review, so no public store URL is published yet.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I export notes without Obsidian?</summary>
+            <p>Yes. Each result can copy Markdown or download a .md file for Notion, Logseq, or any Markdown editor.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="./privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+        <a href="https://visagno.com/pagerecall/">中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

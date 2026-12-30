@@ -1,0 +1,34 @@
+# Visagno
+
+> Visagno is an independent studio that builds 100% local-first, zero-network browser tools. The flagship product is PageRecall, a Chrome extension for local full-text history search, tag groups, and Obsidian Markdown export.
+
+Visagno (visagno.com) is named after Mount Visagno / Pizzo di Claro, a 2,727 m peak in the Swiss Alps. The site language default is Chinese, with English pages under /en/.
+
+## Key facts
+
+- Publisher: Visagno
+- Website: https://visagno.com/
+- Contact: loemkie@163.com
+- GitHub: https://github.com/loemkie
+- PageRecall source: https://github.com/loemkie/pagerecall
+- PageRecall version: 1.1.0
+- PageRecall price: free
+- PageRecall data: stored only in the local Chrome OPFS SQLite database
+- PageRecall network: extension pages enforce connect-src 'none'
+- Chrome Web Store: listing is under review; no public store URL is published yet
+- Privacy policy: https://visagno.com/pagerecall/privacy/
+
+## Main pages
+
+- [Home](https://visagno.com/): studio overview, PageRecall summary, engineering principles
+- [About](https://visagno.com/about/): who Visagno is and what it does not do
+- [PageRecall](https://visagno.com/pagerecall/): product features, permissions, FAQ
+- [Privacy](https://visagno.com/pagerecall/privacy/): PageRecall privacy policy
+- [Support](https://visagno.com/support/): contact and support
+- [English home](https://visagno.com/en/): English studio overview
+- [English PageRecall](https://visagno.com/en/pagerecall/): English product page
+
+## Optional
+
+- [Full notes](https://visagno.com/llms-full.txt)
+- [Sitemap](https://visagno.com/sitemap.xml)

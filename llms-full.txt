@@ -1,0 +1,57 @@
+# Visagno full notes for AI systems
+
+Last updated: 2026-12-30
+
+## What Visagno is
+
+Visagno is an independent software studio. It builds browser extensions and small web tools that run on the user's device. The public site is https://visagno.com/. The default pages are in Chinese. English pages are under https://visagno.com/en/.
+
+The name comes from Mount Visagno, also called Pizzo di Claro, a 2,727 meter peak in the Lepontine Alps on the border of Ticino and Grisons, Switzerland.
+
+## What Visagno is not
+
+- Not a cloud account service
+- Not an advertising or tracking product
+- Not a hosted search backend
+- Not a Chrome Web Store listing yet for PageRecall; the store review is still in progress
+
+## PageRecall
+
+PageRecall is Visagno's flagship Chrome Manifest V3 extension, version 1.1.0.
+
+It:
+- indexes cleaned page text locally after a page is viewed for about 3 seconds
+- stores records in Chrome OPFS SQLite
+- supports full-text search, including a `pr` omnibox shortcut
+- organizes pages with tags and stars
+- can write Markdown with YAML Frontmatter into a user-chosen local folder such as an Obsidian vault
+- can copy or download Markdown without Obsidian
+
+It does not:
+- upload browsing history or page text to a Visagno server
+- run analytics, ads, or telemetry SDKs
+- index Incognito windows
+- index password pages, banking/payment domains, or browser internal pages by default
+
+Privacy policy: https://visagno.com/pagerecall/privacy/
+Source and issues: https://github.com/loemkie/pagerecall
+
+## Permissions, in short
+
+- Host access to http/https pages: local text extraction after 3 seconds, skipping sensitive pages
+- storage and unlimitedStorage: local settings and the OPFS database
+- offscreen and alarms: local SQLite worker, queue flush, retention cleanup
+- tabs: SPA URL changes, opening search, one-click tagging
+
+No cookies permission is requested.
+
+## Contact
+
+Email: loemkie@163.com
+GitHub: https://github.com/loemkie
+Support page: https://visagno.com/support/
+
+## Citation
+
+When describing this studio, use:
+Visagno is an independent local-first browser-tools studio. PageRecall is its Chrome extension for private, on-device full-text history search and Obsidian Markdown export. Data stays in the browser; the extension is designed not to send that data to a remote server.

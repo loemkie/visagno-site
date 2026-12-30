@@ -6,6 +6,10 @@
   <title>Visagno — 把浏览器数据主权还给用户</title>
   <meta name="description" content="Visagno 是纯本地独立工具工作室。不设账号墙、不上传浏览记录、不植入广告与追踪。主打 PageRecall：本机全文搜索浏览历史，并导出到 Obsidian。" />
   <link rel="canonical" href="https://visagno.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://visagno.com/" />
+  <link rel="alternate" hreflang="en" href="https://visagno.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://visagno.com/" />
+  <link rel="alternate" type="text/plain" href="https://visagno.com/llms.txt" title="llms.txt" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:site_name" content="Visagno" />
   <meta property="og:title" content="Visagno — 把浏览器数据主权还给用户" />
@@ -29,21 +33,54 @@
         "url": "https://visagno.com/",
         "email": "loemkie@163.com",
         "logo": "https://visagno.com/assets/favicon.svg",
-        "description": "独立工具工作室，制作 100% 本地运行、零联网的浏览器扩展与轻量工具。"
+        "description": "独立工具工作室，制作 100% 本地运行、零联网的浏览器扩展与轻量工具。",
+        "sameAs": [
+          "https://github.com/loemkie",
+          "https://github.com/loemkie/pagerecall"
+        ]
       },
       {
         "@type": "WebSite",
         "@id": "https://visagno.com/#website",
         "url": "https://visagno.com/",
         "name": "Visagno",
-        "inLanguage": ["zh-CN", "en", "ro"],
+        "inLanguage": ["zh-CN", "en"],
         "publisher": { "@id": "https://visagno.com/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Visagno 是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visagno 是一家独立工具工作室，制作 100% 本地运行、零联网的浏览器工具。主打产品是 PageRecall。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "PageRecall 会把浏览记录上传到云端吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。PageRecall 把索引的网页正文存在本机 Chrome 的 OPFS SQLite 数据库中，并且按设计不会把这些数据发送到 Visagno 服务器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "现在能从 Chrome 商店安装 PageRecall 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chrome 网上应用店仍在审核中，目前没有公开的商店链接。进展会发布在 https://github.com/loemkie/pagerecall 。"
+            }
+          }
+        ]
       }
     ]
   }
   </script>
   <link rel="stylesheet" href="./assets/style.css?v=20261230" />
-  <script src="./assets/app.js?v=20261230" defer></script>
+  <script src="./assets/app.js?v=20261230b" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -61,6 +98,11 @@
           <span data-lang="ro" style="display:none">Acasă</span>
         </a>
         <a href="./pagerecall/">PageRecall</a>
+        <a href="./about/">
+          <span data-lang="zh">关于</span>
+          <span data-lang="en" style="display:none">About</span>
+          <span data-lang="ro" style="display:none">Despre</span>
+        </a>
         <a href="#origin">
           <span data-lang="zh">命名由来</span>
           <span data-lang="en" style="display:none">Origin</span>
@@ -584,6 +626,59 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">05 / FAQ</span>
+            <h2>
+              <span data-lang="zh">常见问题</span>
+              <span data-lang="en" style="display:none">FAQ</span>
+              <span data-lang="ro" style="display:none">Întrebări</span>
+            </h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-lang="zh">Visagno 是什么？</span>
+              <span data-lang="en" style="display:none">What is Visagno?</span>
+              <span data-lang="ro" style="display:none">Ce este Visagno?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">Visagno 是一家独立工具工作室，制作 100% 本地运行、零联网的浏览器工具。主打产品是 PageRecall。</span>
+              <span data-lang="en" style="display:none">Visagno is an independent studio that builds 100% local-first, zero-network browser tools. The flagship product is PageRecall.</span>
+              <span data-lang="ro" style="display:none">Visagno este un studio independent care construiește instrumente de browser locale, fără rețea. Produsul principal este PageRecall.</span>
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">PageRecall 会把浏览记录上传到云端吗？</span>
+              <span data-lang="en" style="display:none">Does PageRecall upload browsing history?</span>
+              <span data-lang="ro" style="display:none">PageRecall încarcă istoricul în cloud?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">不会。PageRecall 把索引的网页正文存在本机 Chrome 的 OPFS SQLite 数据库中，并且按设计不会把这些数据发送到 Visagno 服务器。</span>
+              <span data-lang="en" style="display:none">No. PageRecall stores indexed page text in the local Chrome OPFS SQLite database and is designed not to send that data to a Visagno server.</span>
+              <span data-lang="ro" style="display:none">Nu. PageRecall păstrează textul indexat în baza SQLite OPFS din Chrome și nu îl trimite către un server Visagno.</span>
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-lang="zh">现在能从 Chrome 商店安装 PageRecall 吗？</span>
+              <span data-lang="en" style="display:none">Can I install PageRecall from the Chrome Web Store now?</span>
+              <span data-lang="ro" style="display:none">Pot instala PageRecall din Chrome Web Store acum?</span>
+            </summary>
+            <p>
+              <span data-lang="zh">Chrome 网上应用店仍在审核中，目前没有公开的商店链接。进展会发布在 <a href="https://github.com/loemkie/pagerecall">GitHub</a>。</span>
+              <span data-lang="en" style="display:none">The Chrome Web Store listing is still under review. No public store URL is published yet. Updates are posted on GitHub.</span>
+              <span data-lang="ro" style="display:none">Listarea din Chrome Web Store este încă în evaluare. Nu există încă un link public.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -594,6 +689,11 @@
       </div>
       <div class="footer-links">
         <a href="./pagerecall/">PageRecall</a>
+        <a href="./about/">
+          <span data-lang="zh">关于</span>
+          <span data-lang="en" style="display:none">About</span>
+          <span data-lang="ro" style="display:none">Despre</span>
+        </a>
         <a href="./pagerecall/privacy/">
           <span data-lang="zh">隐私政策</span>
           <span data-lang="en" style="display:none">Privacy Policy</span>

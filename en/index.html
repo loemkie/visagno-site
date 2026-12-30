@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visagno — Local-First Independent Browser Tools</title>
+  <meta name="description" content="Visagno is an independent studio for 100% local-first, zero-network browser tools. Flagship product PageRecall searches your reading history on-device and exports Markdown to Obsidian." />
+  <link rel="canonical" href="https://visagno.com/en/" />
+  <link rel="alternate" hreflang="en" href="https://visagno.com/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://visagno.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://visagno.com/" />
+  <link rel="alternate" type="text/plain" href="https://visagno.com/llms.txt" title="llms.txt" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:site_name" content="Visagno" />
+  <meta property="og:title" content="Visagno — Local-First Independent Browser Tools" />
+  <meta property="og:description" content="Independent studio for local-first browser tools. PageRecall searches reading history on your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visagno.com/en/" />
+  <meta property="og:image" content="https://visagno.com/assets/og-cover.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://visagno.com/#org",
+        "name": "Visagno",
+        "url": "https://visagno.com/",
+        "email": "loemkie@163.com",
+        "logo": "https://visagno.com/assets/favicon.svg",
+        "sameAs": ["https://github.com/loemkie", "https://github.com/loemkie/pagerecall"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://visagno.com/#website",
+        "url": "https://visagno.com/",
+        "name": "Visagno",
+        "inLanguage": ["zh-CN", "en"],
+        "publisher": { "@id": "https://visagno.com/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Visagno?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Visagno is an independent studio that builds 100% local-first, zero-network browser tools. The flagship product is PageRecall." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PageRecall upload browsing history?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. PageRecall stores indexed page text in the local Chrome OPFS SQLite database and is designed not to send that data to a Visagno server." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I install PageRecall from the Chrome Web Store now?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Chrome Web Store listing is still under review. No public store URL is published yet. Updates are posted on GitHub at https://github.com/loemkie/pagerecall." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/style.css?v=20261230" />
+  <script src="../assets/app.js?v=20261230b" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="../assets/favicon.svg" alt="Visagno logo" />
+        <span>Visagno</span>
+        <span class="brand-elev">2,727 m</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="active" href="./">Home</a>
+        <a href="./pagerecall/">PageRecall</a>
+        <a href="./about/">About</a>
+        <a href="./pagerecall/privacy/">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <select id="lang-switcher" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en" selected>EN</option>
+          <option value="ro">RO</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">☾</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/loemkie" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pill pill-emerald pill-mono">100% LOCAL-FIRST</span>
+              <span class="pill pill-muted pill-mono">ZERO NETWORK</span>
+            </div>
+            <h1><span class="hero-line">Local-first browser tools</span><span class="hero-line">Built with alpine clarity</span></h1>
+            <p class="lead">Visagno is an independent studio. No accounts, no cloud telemetry, no ads. Every tool is built to run on your device with minimal permissions.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./pagerecall/">Explore PageRecall v1.1</a>
+              <a class="btn btn-secondary" href="./about/">About Visagno</a>
+            </div>
+          </div>
+          <figure class="hero-visual" style="margin:0;">
+            <img src="../assets/visagno-alpine.jpg" alt="Mount Visagno alpine ridge graphic" />
+            <figcaption class="hero-visual-caption">
+              <span>PIZZO DI CLARO · VISAGNO</span>
+              <span>2,727 m · SWISS ALPS</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Flagship</span>
+            <h2>PageRecall</h2>
+            <p class="section-desc">A Chrome extension that turns reading history into a private, searchable local knowledge base.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>What it does</h3>
+            <p>After a page is viewed for about 3 seconds, PageRecall stores cleaned text in local SQLite. You can search, tag, star, and export Markdown.</p>
+          </article>
+          <article class="card">
+            <h3>Where data stays</h3>
+            <p>Records stay in the browser OPFS database. Extension pages enforce connect-src 'none'. The Chrome Web Store listing is still under review.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / FAQ</span>
+            <h2>Questions people ask</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is Visagno?</summary>
+            <p>Visagno is an independent studio that builds 100% local-first, zero-network browser tools. The flagship product is PageRecall.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does PageRecall upload browsing history?</summary>
+            <p>No. PageRecall stores indexed page text in the local Chrome OPFS SQLite database and is designed not to send that data to a Visagno server.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I install PageRecall from the Chrome Web Store now?</summary>
+            <p>The Chrome Web Store listing is still under review. No public store URL is published yet. Updates are posted on <a href="https://github.com/loemkie/pagerecall">GitHub</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Visagno</strong> · <a href="mailto:loemkie@163.com">loemkie@163.com</a></div>
+      <div class="footer-links">
+        <a href="./pagerecall/">PageRecall</a>
+        <a href="./about/">About</a>
+        <a href="./pagerecall/privacy/">Privacy</a>
+        <a href="./support/">Support</a>
+        <a href="https://visagno.com/">中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

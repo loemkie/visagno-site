@@ -124,7 +124,13 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(detectTheme());
-    applyLang(detectLang());
+    const bootPath = location.pathname.replace(/\/index\.html$/, '/');
+    const bootEnglish = bootPath === '/en' || bootPath.startsWith('/en/');
+    if (bootEnglish) {
+      document.documentElement.lang = 'en';
+    } else {
+      applyLang(detectLang());
+    }
 
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
@@ -136,7 +142,36 @@
 
     const select = document.getElementById('lang-switcher');
     if (select) {
-      select.addEventListener('change', (e) => applyLang(e.target.value));
+      const path = location.pathname.replace(/\/index\.html$/, '/');
+      const onEnglish = path === '/en' || path.startsWith('/en/');
+      if (onEnglish) select.value = 'en';
+      select.addEventListener('change', (e) => {
+        const lang = e.target.value;
+        const toEnglish = {
+          '/': '/en/',
+          '/about/': '/en/about/',
+          '/pagerecall/': '/en/pagerecall/',
+          '/pagerecall/privacy/': '/en/pagerecall/privacy/',
+          '/support/': '/en/support/'
+        };
+        const toChinese = {
+          '/en/': '/',
+          '/en/about/': '/about/',
+          '/en/pagerecall/': '/pagerecall/',
+          '/en/pagerecall/privacy/': '/pagerecall/privacy/',
+          '/en/support/': '/support/'
+        };
+        const normalized = path.endsWith('/') || path === '/en' ? (path === '/en' ? '/en/' : path) : path + '/';
+        if (lang === 'en' && !onEnglish && toEnglish[normalized]) {
+          location.href = toEnglish[normalized];
+          return;
+        }
+        if (lang === 'zh' && onEnglish && toChinese[normalized]) {
+          location.href = toChinese[normalized];
+          return;
+        }
+        applyLang(lang);
+      });
     }
 
     initDemoWorkspace();
