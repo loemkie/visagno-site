@@ -15,7 +15,7 @@ Visagno (visagno.com) is named after Mount Visagno / Pizzo di Claro, a 2,727 m p
 - PageRecall price: free
 - PageRecall data: stored only in the local Chrome OPFS SQLite database
 - PageRecall network: extension pages enforce connect-src 'none'
-- Chrome Web Store: listing is under review; no public store URL is published yet
+- Chrome Web Store: PageRecall is live at https://chromewebstore.google.com/detail/pagerecall-%E2%80%94-instant-full/hhciehoaekchknjedelhiebeobhegphn (free)
 - Privacy policy: https://visagno.com/pagerecall/privacy/
 
 ## Main pages

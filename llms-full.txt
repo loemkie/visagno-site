@@ -1,6 +1,6 @@
 # Visagno full notes for AI systems
 
-Last updated: 2026-12-30
+Last updated: 2027-01-02
 
 ## What Visagno is
 
@@ -13,7 +13,7 @@ The name comes from Mount Visagno, also called Pizzo di Claro, a 2,727 meter pea
 - Not a cloud account service
 - Not an advertising or tracking product
 - Not a hosted search backend
-- Not a Chrome Web Store listing yet for PageRecall; the store review is still in progress
+- Not a hosted service; PageRecall is available as a free Chrome Web Store listing
 
 ## PageRecall
 
@@ -33,6 +33,7 @@ It does not:
 - index Incognito windows
 - index password pages, banking/payment domains, or browser internal pages by default
 
+Chrome Web Store: https://chromewebstore.google.com/detail/pagerecall-%E2%80%94-instant-full/hhciehoaekchknjedelhiebeobhegphn
 Privacy policy: https://visagno.com/pagerecall/privacy/
 Source and issues: https://github.com/loemkie/pagerecall
 
